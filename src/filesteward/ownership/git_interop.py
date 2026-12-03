@@ -95,15 +95,29 @@ def consume_workflow_assessment(packet: Mapping[str, Any],
 def main(argv: list[str] | None = None) -> int:
     """Explicitly invoked read-only probe; no workstation scan on import."""
     parser = argparse.ArgumentParser(description="Emit privacy-minimal Git evidence")
-    parser.add_argument("--root", required=True, help="Explicit Git working tree")
-    parser.add_argument("--alias", required=True, help="Opaque non-identifying repo label")
+    parser.add_argument("--root", help="Explicit Git working tree (probe mode)")
+    parser.add_argument("--alias", help="Opaque non-identifying repo label (probe mode)")
+    parser.add_argument("--packet", help="Previously captured evidence (receipt mode)")
+    parser.add_argument("--assessment", help="MoonWake advisory response (receipt mode)")
     args = parser.parse_args(argv)
-    root = Path(args.root)
-    if not root.is_dir():
-        parser.error("EXPLICIT_REPOSITORY_DIRECTORY_REQUIRED")
-    observed_at = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
-    result = export_git_evidence(probe_git_repository(root), repository_alias=args.alias,
-                                 observed_at=observed_at)
+    if args.packet is not None or args.assessment is not None:
+        if not (args.packet and args.assessment) or args.root or args.alias:
+            parser.error("EXACT_RECEIPT_INPUT_PAIR_REQUIRED")
+        try:
+            evidence = json.loads(Path(args.packet).read_text(encoding="utf-8"))
+            assessment = json.loads(Path(args.assessment).read_text(encoding="utf-8"))
+            result = consume_workflow_assessment(evidence, assessment)
+        except (OSError, ValueError, TypeError) as exc:
+            parser.error("INVALID_OR_UNVERIFIED_RECEIPT")
+    else:
+        if not args.root or not args.alias:
+            parser.error("EXPLICIT_REPOSITORY_AND_ALIAS_REQUIRED")
+        root = Path(args.root)
+        if not root.is_dir():
+            parser.error("EXPLICIT_REPOSITORY_DIRECTORY_REQUIRED")
+        observed_at = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+        result = export_git_evidence(probe_git_repository(root), repository_alias=args.alias,
+                                     observed_at=observed_at)
     print(json.dumps(result, sort_keys=True))
     return 0
 
