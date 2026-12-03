@@ -5,13 +5,15 @@ personal filenames. Raw FileSteward ownership decisions remain local.
 """
 from __future__ import annotations
 
+import argparse
 from datetime import datetime, timezone
 import hashlib
 import json
 import re
+from pathlib import Path
 from typing import Any, Mapping
 
-from filesteward.ownership._git_probe import GitProbeResult
+from filesteward.ownership._git_probe import GitProbeResult, probe_git_repository
 
 SCHEMA = "filesteward.git-evidence/v1"
 ASSESSMENT_SCHEMA = "moonwake.git-evidence-assessment/v1"
@@ -41,6 +43,12 @@ def export_git_evidence(probe: GitProbeResult, *, repository_alias: str,
     if when.tzinfo is None or when.utcoffset().total_seconds() != 0:
         raise ValueError("INVALID_UTC_TIMESTAMP")
     complete = bool(probe.is_repository and not probe.probe_errors)
+    # Git adapter gaps may carry unexpected provider text: never export paths.
+    safe_gaps = sorted({
+        gap if isinstance(gap, str) and re.fullmatch(r"[a-z_]{1,64}", gap)
+        else "probe_error_redacted"
+        for gap in probe.probe_errors
+    })
     facts: dict[str, bool | None] = {
         "dirty": not probe.clean_working_tree,
         "staged": probe.has_staged,
@@ -56,7 +64,7 @@ def export_git_evidence(probe: GitProbeResult, *, repository_alias: str,
         "schema_version": SCHEMA, "producer": "FileSteward",
         "repository_alias": repository_alias, "observed_at": observed_at,
         "coverage": {"complete": complete,
-                     "gaps": sorted(set(probe.probe_errors)) if probe.is_repository
+                     "gaps": safe_gaps if probe.is_repository
                              else ["not_a_git_work_tree"]},
         "facts": {"is_repository": bool(probe.is_repository), **facts},
         "authority": {"dispatch": False, "merge": False, "delete": False},
@@ -81,3 +89,24 @@ def consume_workflow_assessment(packet: Mapping[str, Any],
         raise ValueError("AUTHORITY_ESCALATION_REFUSED")
     return {"outcome": outcome, "provenance": "advisory_only",
             "may_delete": False, "may_merge": False, "may_dispatch": False}
+
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Explicitly invoked read-only probe; no workstation scan on import."""
+    parser = argparse.ArgumentParser(description="Emit privacy-minimal Git evidence")
+    parser.add_argument("--root", required=True, help="Explicit Git working tree")
+    parser.add_argument("--alias", required=True, help="Opaque non-identifying repo label")
+    args = parser.parse_args(argv)
+    root = Path(args.root)
+    if not root.is_dir():
+        parser.error("EXPLICIT_REPOSITORY_DIRECTORY_REQUIRED")
+    observed_at = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    result = export_git_evidence(probe_git_repository(root), repository_alias=args.alias,
+                                 observed_at=observed_at)
+    print(json.dumps(result, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
