@@ -95,6 +95,45 @@ class GitInteropTests(unittest.TestCase):
             with contextlib.redirect_stderr(StringIO()), self.assertRaises(SystemExit):
                 main(["--packet", str(evidence_path), "--assessment", str(reply_path)])
 
+    def test_receipt_rejects_missing_identity_and_integer_zero_authority(self):
+        source = packet()
+        feedback = dict(schema_version="moonwake.git-evidence-assessment/v1",
+                        repository_alias="repo-01", source_digest=canonical_digest(source),
+                        outcome="VERIFY_CHECKOUT",
+                        authority={"dispatch": False, "merge": False, "delete": False})
+        bad_source = dict(source)
+        bad_source.pop("repository_alias")
+        bad_feedback = dict(feedback, repository_alias=None,
+                            source_digest=canonical_digest(bad_source))
+        with self.assertRaisesRegex(ValueError, "REPOSITORY_IDENTITY"):
+            consume_workflow_assessment(bad_source, bad_feedback)
+        for bad_alias in ("", "../unsafe", 14):
+            bad_source = dict(source, repository_alias=bad_alias)
+            bad_feedback = dict(feedback, repository_alias=bad_alias,
+                                source_digest=canonical_digest(bad_source))
+            with self.subTest(alias=bad_alias), self.assertRaises(ValueError):
+                consume_workflow_assessment(bad_source, bad_feedback)
+        feedback["authority"] = {"dispatch": 0, "merge": 0, "delete": 0}
+        with self.assertRaisesRegex(ValueError, "AUTHORITY_ESCALATION"):
+            consume_workflow_assessment(source, feedback)
+
+    def test_git_probe_optional_locks_disabled_only_for_interop(self):
+        from unittest.mock import patch
+        from filesteward.ownership.git_interop import _read_only_git
+        with patch("filesteward.ownership.git_interop.default_git_command") as git:
+            _read_only_git(["status", "--porcelain"], cwd="/tmp/project", env={"X": "Y"})
+            self.assertEqual(git.call_args.kwargs["env"],
+                             {"X": "Y", "GIT_OPTIONAL_LOCKS": "0"})
+        from filesteward.ownership.git_interop import main
+        import contextlib
+        from io import StringIO
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as root:
+            with patch("filesteward.ownership.git_interop.probe_git_repository",
+                       return_value=probe()) as fake, contextlib.redirect_stdout(StringIO()):
+                self.assertEqual(main(["--root", root, "--alias", "repo-01"]), 0)
+            self.assertIs(fake.call_args.kwargs["run_git"], _read_only_git)
+
     def test_identity_and_timestamp_input_are_bounded(self):
         for alias, time in (("../outside", "2026-12-03T06:00:00Z"),
                             ("valid", "2026-12-03T06:00:00-05:00"),
