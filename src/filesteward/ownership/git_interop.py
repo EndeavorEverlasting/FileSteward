@@ -86,8 +86,11 @@ def export_git_evidence(probe: GitProbeResult, *, repository_alias: str,
 def consume_workflow_assessment(packet: Mapping[str, Any],
                                 assessment: Mapping[str, Any]) -> dict[str, str | bool]:
     """Accept MoonWake's *advisory* feedback without changing cleanup disposition."""
-    if not isinstance(packet, Mapping) or packet.get("schema_version") != SCHEMA:
+    if (not isinstance(packet, Mapping) or packet.get("schema_version") != SCHEMA
+            or packet.get("producer") != "FileSteward"):
         raise ValueError("UNRECOGNIZED_EVIDENCE")
+    if not _no_authority(packet.get("authority")):
+        raise ValueError("SOURCE_AUTHORITY_ESCALATION_REFUSED")
     if not isinstance(assessment, Mapping) or assessment.get("schema_version") != ASSESSMENT_SCHEMA:
         raise ValueError("UNRECOGNIZED_ASSESSMENT")
     alias = packet.get("repository_alias")
