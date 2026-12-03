@@ -13,7 +13,7 @@ import re
 from pathlib import Path
 from typing import Any, Mapping
 
-from filesteward.ownership._git_probe import GitProbeResult, probe_git_repository
+from filesteward.ownership._git_probe import (GitProbeResult, probe_git_repository, default_git_command)
 
 SCHEMA = "filesteward.git-evidence/v1"
 ASSESSMENT_SCHEMA = "moonwake.git-evidence-assessment/v1"
@@ -21,6 +21,18 @@ OUTCOMES = frozenset({"INSPECT_REQUIRED", "ISOLATE_EXISTING_WORK", "VERIFY_CHECK
 _ALIAS = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,79}\Z")
 _FACTS = ("dirty", "staged", "untracked", "unpushed_or_unique",
           "remote_recoverable", "attached_worktree", "detached")
+_AUTHORITY = ("dispatch", "merge", "delete")
+
+
+def _read_only_git(args, *, cwd, env=None):
+    """Probe-scoped Git subprocess: never refresh the index via optional locks."""
+    return default_git_command(args, cwd=cwd,
+                               env={**(env or {}), "GIT_OPTIONAL_LOCKS": "0"})
+
+
+def _no_authority(value):
+    return (isinstance(value, Mapping) and set(value) == set(_AUTHORITY)
+            and all(value[key] is False for key in _AUTHORITY))
 
 
 def canonical_digest(packet: Mapping[str, Any]) -> str:
@@ -78,14 +90,17 @@ def consume_workflow_assessment(packet: Mapping[str, Any],
         raise ValueError("UNRECOGNIZED_EVIDENCE")
     if not isinstance(assessment, Mapping) or assessment.get("schema_version") != ASSESSMENT_SCHEMA:
         raise ValueError("UNRECOGNIZED_ASSESSMENT")
-    if assessment.get("repository_alias") != packet.get("repository_alias"):
+    alias = packet.get("repository_alias")
+    if not isinstance(alias, str) or not _ALIAS.fullmatch(alias):
+        raise ValueError("REPOSITORY_IDENTITY_MISSING_OR_INVALID")
+    if assessment.get("repository_alias") != alias:
         raise ValueError("REPOSITORY_IDENTITY_MISMATCH")
     if assessment.get("source_digest") != canonical_digest(packet):
         raise ValueError("EVIDENCE_DIGEST_MISMATCH")
     outcome = assessment.get("outcome")
     if not isinstance(outcome, str) or outcome not in OUTCOMES:
         raise ValueError("INVALID_ASSESSMENT_OUTCOME")
-    if assessment.get("authority") != {"dispatch": False, "merge": False, "delete": False}:
+    if not _no_authority(assessment.get("authority")):
         raise ValueError("AUTHORITY_ESCALATION_REFUSED")
     return {"outcome": outcome, "provenance": "advisory_only",
             "may_delete": False, "may_merge": False, "may_dispatch": False}
@@ -116,7 +131,7 @@ def main(argv: list[str] | None = None) -> int:
         if not root.is_dir():
             parser.error("EXPLICIT_REPOSITORY_DIRECTORY_REQUIRED")
         observed_at = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
-        result = export_git_evidence(probe_git_repository(root), repository_alias=args.alias,
+        result = export_git_evidence(probe_git_repository(root, run_git=_read_only_git), repository_alias=args.alias,
                                      observed_at=observed_at)
     print(json.dumps(result, sort_keys=True))
     return 0
