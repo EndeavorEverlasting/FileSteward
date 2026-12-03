@@ -44,6 +44,30 @@ class GitInteropTests(unittest.TestCase):
         self.assertEqual(result["coverage"]["gaps"], ["not_a_git_work_tree"])
         self.assertIsNone(result["facts"]["remote_recoverable"])
 
+    def test_probe_errors_are_redacted_without_changing_coverage(self):
+        result = packet(probe_errors=("/Users/someone/secret.txt", "status_failed"))
+        self.assertEqual(result["coverage"]["gaps"],
+                         ["probe_error_redacted", "status_failed"])
+        self.assertFalse(result["coverage"]["complete"])
+        self.assertNotIn("secret.txt", str(result))
+
+    def test_cli_is_explicit_and_read_only(self):
+        import contextlib
+        from io import StringIO
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from filesteward.ownership.git_interop import main
+        with TemporaryDirectory() as root:
+            output = StringIO()
+            with patch("filesteward.ownership.git_interop.probe_git_repository",
+                       return_value=probe()), contextlib.redirect_stdout(output):
+                self.assertEqual(main(["--root", root, "--alias", "repo-01"]), 0)
+            import json
+            result = json.loads(output.getvalue())
+            self.assertEqual(result["repository_alias"], "repo-01")
+            self.assertFalse(result["authority"]["delete"])
+            self.assertNotIn(root, output.getvalue())
+
     def test_identity_and_timestamp_input_are_bounded(self):
         for alias, time in (("../outside", "2026-12-03T06:00:00Z"),
                             ("valid", "2026-12-03T06:00:00-05:00"),
