@@ -1,5 +1,7 @@
 # FileSteward
 
+**Persistence architecture:** [Workload-aware database selection and migration gates](docs/architecture/DATABASE-WORKLOAD-DECISION.md) — consult before proposing SQLite, PostgreSQL, MySQL, a time-series store, or changes to existing local storage.
+
 > **Review first. Organize safely. Delete nothing silently.**
 
 FileSteward is a human-in-the-loop file triage project for Downloads and other user-selected folders. It is intended to inventory files, classify them by subject, produce a review queue, and apply only actions that a person has explicitly approved.
