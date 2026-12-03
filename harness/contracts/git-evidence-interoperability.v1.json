@@ -1,0 +1,42 @@
+{
+  "schema_version": "filesteward.git-evidence-interoperability/v1",
+  "owner": "FileSteward",
+  "transport_schema": "filesteward.git-evidence/v1",
+  "assessment_schema": "moonwake.git-evidence-assessment/v1",
+  "producer": "src/filesteward/ownership/git_interop.py",
+  "source_probe": "src/filesteward/ownership/_git_probe.py",
+  "content_policy": {
+    "excludes": [
+      "absolute_paths",
+      "remote_urls",
+      "branch_names",
+      "filenames",
+      "user_identity",
+      "file_contents",
+      "private_receipts"
+    ],
+    "repository_alias": "opaque_callersupplied_identifier"
+  },
+  "evidence_fields": [
+    "is_repository",
+    "dirty",
+    "staged",
+    "untracked",
+    "unpushed_or_unique",
+    "remote_recoverable",
+    "attached_worktree",
+    "detached"
+  ],
+  "incomplete_evidence": "all conditional facts must be null; no clean state may be inferred",
+  "authority": {
+    "dispatch": false,
+    "merge": false,
+    "delete": false
+  },
+  "consumer_rule": "Consumer performs its own validation, temporal freshness and checkout checks. Packet/assessment never authorize storage disposition, execution, merge or deletion.",
+  "return_channel": "Optional digest-bound advisory assessment; FileSteward may display but must not use it to alter protective classification.",
+  "versioning": "breaking field or decision-semantics changes require new schema version; consumers reject unknown versions",
+  "acceptance_tests": [
+    "tests/test_git_interop.py"
+  ]
+}
