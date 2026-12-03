@@ -1,0 +1,73 @@
+"""P16: synthetic, path-free Git transport and return-receipt regressions."""
+import unittest
+
+from filesteward.ownership._git_probe import GitProbeResult
+from filesteward.ownership.git_interop import (
+    export_git_evidence, consume_workflow_assessment, canonical_digest,
+)
+
+
+def probe(**overrides):
+    data = dict(root="/private/home/project", is_repository=True,
+                clean_working_tree=True, has_staged=False, has_untracked=False,
+                has_unpushed_or_unique_branch=False, remote_recoverable=True,
+                is_current_worktree=False, branch="private-feature",
+                remotes=("secret-remote",), detached=False, probe_errors=())
+    data.update(overrides)
+    return GitProbeResult(**data)
+
+
+def packet(**overrides):
+    return export_git_evidence(probe(**overrides),
+                               repository_alias="repo-01", observed_at="2026-12-03T06:00:00Z")
+
+
+class GitInteropTests(unittest.TestCase):
+    def test_clean_evidence_is_advisory_and_private_fields_are_omitted(self):
+        result = packet()
+        self.assertTrue(result["coverage"]["complete"])
+        self.assertIs(result["facts"]["dirty"], False)
+        self.assertEqual(result["authority"], {"dispatch": False, "merge": False, "delete": False})
+        self.assertNotIn("/private/home", str(result))
+        self.assertNotIn("secret-remote", str(result))
+        self.assertNotIn("private-feature", str(result))
+        self.assertNotIn("root", result)
+
+    def test_partial_probe_never_infers_clean_or_safe(self):
+        result = packet(probe_errors=("status_failed",), clean_working_tree=True)
+        self.assertFalse(result["coverage"]["complete"])
+        self.assertTrue(all(value is None for key, value in result["facts"].items()
+                            if key != "is_repository"))
+
+    def test_not_a_repo_never_infers_stable(self):
+        result = packet(is_repository=False)
+        self.assertEqual(result["coverage"]["gaps"], ["not_a_git_work_tree"])
+        self.assertIsNone(result["facts"]["remote_recoverable"])
+
+    def test_identity_and_timestamp_input_are_bounded(self):
+        for alias, time in (("../outside", "2026-12-03T06:00:00Z"),
+                            ("valid", "2026-12-03T06:00:00-05:00"),
+                            ("", "2026-12-03T06:00:00Z")):
+            with self.subTest(alias=alias, time=time), self.assertRaises(ValueError):
+                export_git_evidence(probe(), repository_alias=alias, observed_at=time)
+
+    def test_feedback_is_digest_bound_but_never_action_authority(self):
+        source = packet()
+        feedback = dict(schema_version="moonwake.git-evidence-assessment/v1",
+                        repository_alias="repo-01", source_digest=canonical_digest(source),
+                        outcome="VERIFY_CHECKOUT",
+                        authority={"dispatch": False, "merge": False, "delete": False})
+        output = consume_workflow_assessment(source, feedback)
+        self.assertFalse(output["may_delete"])
+        self.assertFalse(output["may_merge"])
+        self.assertFalse(output["may_dispatch"])
+        for key, value in (("source_digest", "0" * 64),
+                           ("outcome", "DELETE_NOW"),
+                           ("authority", {"dispatch": True, "merge": False, "delete": False})):
+            bad = dict(feedback, **{key: value})
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                consume_workflow_assessment(source, bad)
+
+
+if __name__ == "__main__":
+    unittest.main()
