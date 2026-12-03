@@ -134,6 +134,20 @@ class GitInteropTests(unittest.TestCase):
                 self.assertEqual(main(["--root", root, "--alias", "repo-01"]), 0)
             self.assertIs(fake.call_args.kwargs["run_git"], _read_only_git)
 
+    def test_source_packet_authority_and_producer_cannot_be_forged(self):
+        source = packet()
+        feedback = dict(schema_version="moonwake.git-evidence-assessment/v1",
+                        repository_alias="repo-01", source_digest=canonical_digest(source),
+                        outcome="VERIFY_CHECKOUT",
+                        authority={"dispatch": False, "merge": False, "delete": False})
+        for field, replacement in (("authority", {"dispatch": 0, "merge": 0, "delete": 0}),
+                                   ("authority", {"dispatch": True, "merge": False, "delete": False}),
+                                   ("producer", "untrusted-agent")):
+            bad = dict(source, **{field: replacement})
+            attempt = dict(feedback, source_digest=canonical_digest(bad))
+            with self.subTest(field=field, replacement=replacement), self.assertRaises(ValueError):
+                consume_workflow_assessment(bad, attempt)
+
     def test_identity_and_timestamp_input_are_bounded(self):
         for alias, time in (("../outside", "2026-12-03T06:00:00Z"),
                             ("valid", "2026-12-03T06:00:00-05:00"),
