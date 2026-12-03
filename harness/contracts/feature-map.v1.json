@@ -100,6 +100,7 @@
         "src/filesteward/ownership/actions.py",
         "src/filesteward/ownership/capacity.py",
         "src/filesteward/ownership/current.py",
+        "src/filesteward/ownership/git_interop.py",
         "src/filesteward/ownership/graph.py",
         "src/filesteward/ownership/reducer.py",
         "src/filesteward/ownership/repository.py",
@@ -108,6 +109,7 @@
       "tests": [
         "tests/test_current_ownership.py",
         "tests/test_dependency_feature_map.py",
+        "tests/test_git_interop.py",
         "tests/test_ownership_graph.py",
         "tests/test_ownership_reducer.py",
         "tests/test_ownership_repository.py",
@@ -116,6 +118,7 @@
       ],
       "contract_paths": [
         "harness/contracts/dependency-aware-judgment-closure.v1.json",
+        "harness/contracts/git-evidence-interoperability.v1.json",
         "harness/contracts/storage-dependency-judgment.v1.json",
         "harness/contracts/storage-ownership-evidence-graph.v1.json",
         "harness/evals/judgment-closure-p82-validation-2026-10-07.json"
