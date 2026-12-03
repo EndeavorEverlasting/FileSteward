@@ -68,6 +68,33 @@ class GitInteropTests(unittest.TestCase):
             self.assertFalse(result["authority"]["delete"])
             self.assertNotIn(root, output.getvalue())
 
+    def test_cli_recipient_requires_matching_digest_and_grants_nothing(self):
+        import contextlib
+        import json
+        from io import StringIO
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from filesteward.ownership.git_interop import main
+        source = packet()
+        reply = {"schema_version": "moonwake.git-evidence-assessment/v1",
+                 "repository_alias": source["repository_alias"],
+                 "source_digest": canonical_digest(source),
+                 "outcome": "VERIFY_CHECKOUT",
+                 "authority": {"dispatch": False, "merge": False, "delete": False}}
+        with TemporaryDirectory() as folder:
+            evidence_path, reply_path = Path(folder) / "evidence.json", Path(folder) / "reply.json"
+            evidence_path.write_text(json.dumps(source), encoding="utf-8")
+            reply_path.write_text(json.dumps(reply), encoding="utf-8")
+            output = StringIO()
+            with contextlib.redirect_stdout(output):
+                self.assertEqual(main(["--packet", str(evidence_path),
+                                       "--assessment", str(reply_path)]), 0)
+            self.assertEqual(json.loads(output.getvalue())["may_delete"], False)
+            reply["source_digest"] = "0" * 64
+            reply_path.write_text(json.dumps(reply), encoding="utf-8")
+            with contextlib.redirect_stderr(StringIO()), self.assertRaises(SystemExit):
+                main(["--packet", str(evidence_path), "--assessment", str(reply_path)])
+
     def test_identity_and_timestamp_input_are_bounded(self):
         for alias, time in (("../outside", "2026-12-03T06:00:00Z"),
                             ("valid", "2026-12-03T06:00:00-05:00"),
