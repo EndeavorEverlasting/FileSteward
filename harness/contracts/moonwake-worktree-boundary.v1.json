@@ -1,0 +1,29 @@
+{
+  "schema_version": "filesteward.moonwake-worktree-boundary/v1",
+  "owner": "FileSteward",
+  "peer": "EndeavorEverlasting/Moonwake",
+  "authority_split": {
+    "moonwake": "Git-registered MoonWake worktrees and broker leases via scripts/moonwake_worktree_retirement.py and MoonWake-Worktree-Steward",
+    "filesteward": "Unregistered MoonWake-named siblings, non-Git folders, clones outside Git worktree registration, and all broader host-file safety"
+  },
+  "autonomous_lifecycle": {
+    "moonwake": "Daily 04:20 host steward runs inventory and --auto only after two mature observations and every live guard",
+    "filesteward": "Unregistered siblings enter HUMAN_REVIEW only; never auto-delete from MoonWake steward receipts"
+  },
+  "producer": "src/filesteward/ownership/moonwake_sibling_review.py",
+  "disposition": "HUMAN_REVIEW",
+  "reason": "MOONWAKE_UNREGISTERED_OR_NON_GIT_SIBLING",
+  "forbidden": [
+    "treat MoonWake retirement receipts as FileSteward delete approval",
+    "treat FileSteward HUMAN_REVIEW as MoonWake git worktree remove permission",
+    "schedule FileSteward permanent deletion from this classifier",
+    "infer disposability from directory age or name alone"
+  ],
+  "interop": {
+    "p16_git_evidence": "harness/contracts/git-evidence-interoperability.v1.json",
+    "moonwake_stewardship": "MoonWake harness/contracts/moonwake-worktree-stewardship.v1.json"
+  },
+  "acceptance_tests": [
+    "tests/test_moonwake_sibling_review.py"
+  ]
+}
