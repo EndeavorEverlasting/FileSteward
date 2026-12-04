@@ -2,6 +2,8 @@
 
 **Persistence architecture:** [Workload-aware database selection and migration gates](docs/architecture/DATABASE-WORKLOAD-DECISION.md) — consult before proposing SQLite, PostgreSQL, MySQL, a time-series store, or changes to existing local storage.
 
+**MoonWake worktree boundary:** MoonWake's autonomous Git steward reclaims only Git-registered MoonWake worktrees. Unregistered MoonWake-named siblings stay FileSteward `HUMAN_REVIEW` via `python -m filesteward.ownership.moonwake_sibling_review` and [moonwake-worktree-boundary.v1.json](harness/contracts/moonwake-worktree-boundary.v1.json). That classifier never deletes.
+
 > **Review first. Organize safely. Delete nothing silently.**
 
 FileSteward is a human-in-the-loop file triage project for Downloads and other user-selected folders. It is intended to inventory files, classify them by subject, produce a review queue, and apply only actions that a person has explicitly approved.
