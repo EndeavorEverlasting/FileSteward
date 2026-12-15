@@ -385,6 +385,26 @@
       ]
     },
     {
+      "id": "pressure_intelligence",
+      "title": "Storage pressure and decision routing",
+      "scene_ids": [
+        "ATLAS_HOME",
+        "TARGET_FOCUS",
+        "EVIDENCE_GATE",
+        "ATTRIBUTION_RESOLVE",
+        "RECOVERABILITY_RESOLVE"
+      ],
+      "source_paths": [
+        "src/filesteward/storage_pressure.py",
+        "scripts/storage_pressure_gate.py",
+        "scripts/windows/Invoke-StoragePressure.ps1"
+      ],
+      "tests": [
+        "tests/test_storage_pressure.py"
+      ],
+      "contract_paths": []
+    },
+    {
       "id": "quality",
       "title": "Developer validation and distribution",
       "scene_ids": [],
@@ -417,7 +437,8 @@
       "feature_ids": [
         "inventory",
         "evidence",
-        "atlas"
+        "atlas",
+        "pressure_intelligence"
       ]
     },
     {
@@ -427,7 +448,8 @@
         "classification",
         "dependencies",
         "evidence",
-        "atlas"
+        "atlas",
+        "pressure_intelligence"
       ]
     },
     {
@@ -436,7 +458,8 @@
         "inventory",
         "classification",
         "evidence",
-        "atlas"
+        "atlas",
+        "pressure_intelligence"
       ]
     },
     {
@@ -444,7 +467,8 @@
       "feature_ids": [
         "dependencies",
         "evidence",
-        "atlas"
+        "atlas",
+        "pressure_intelligence"
       ]
     },
     {
@@ -461,7 +485,8 @@
       "feature_ids": [
         "dependencies",
         "evidence",
-        "atlas"
+        "atlas",
+        "pressure_intelligence"
       ]
     },
     {
@@ -524,6 +549,399 @@
       "owner": "atlas",
       "status": "NOT_YET_PROVED",
       "description": "The public Decision Chamber now projects measurable protective edges and missing coverage, but requires real browser/host acceptance across desktop, narrow, reduced-motion and input modalities; JSON mapping is not scene runtime proof."
+    },
+    {
+      "id": "pressure-intelligence-native",
+      "owner": "pressure_intelligence",
+      "status": "OPEN",
+      "description": "Routing catalog only for unresolved ownership/regeneration/duplicate/archive/tier/personal value; per-volume history, allocation/reclaim proof, steward consumption, Windows observation and independent review pending. No cleanup authority."
     }
-  ]
+  ],
+  "platform_feature_atlas": {
+    "authority": "traceability_only_not_authentication",
+    "upstream": "https://github.com/EndeavorEverlasting/MoonWake/issues/1014",
+    "source_state": "CANDIDATE",
+    "models": [
+      {
+        "id": "capacity",
+        "owner_issue": "https://github.com/EndeavorEverlasting/FileSteward/issues/84",
+        "source_state": "CANDIDATE",
+        "scope": "routing_and_read_only_prototype",
+        "platforms": [
+          {
+            "id": "chatgpt-python",
+            "applicability": "APPLICABLE",
+            "stage": "NOT_RUN"
+          },
+          {
+            "id": "windows-native",
+            "applicability": "APPLICABLE",
+            "stage": "NOT_RUN"
+          },
+          {
+            "id": "linux-native",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          },
+          {
+            "id": "android",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          },
+          {
+            "id": "macos",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          },
+          {
+            "id": "ios",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          }
+        ]
+      },
+      {
+        "id": "regenerability",
+        "owner_issue": "https://github.com/EndeavorEverlasting/FileSteward/issues/84",
+        "source_state": "CANDIDATE",
+        "scope": "routing_and_read_only_prototype",
+        "platforms": [
+          {
+            "id": "chatgpt-python",
+            "applicability": "APPLICABLE",
+            "stage": "NOT_RUN"
+          },
+          {
+            "id": "windows-native",
+            "applicability": "APPLICABLE",
+            "stage": "NOT_RUN"
+          },
+          {
+            "id": "linux-native",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          },
+          {
+            "id": "android",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          },
+          {
+            "id": "macos",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          },
+          {
+            "id": "ios",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          }
+        ]
+      },
+      {
+        "id": "application_ownership",
+        "owner_issue": "https://github.com/EndeavorEverlasting/FileSteward/issues/84",
+        "source_state": "CANDIDATE",
+        "scope": "routing_and_read_only_prototype",
+        "platforms": [
+          {
+            "id": "chatgpt-python",
+            "applicability": "APPLICABLE",
+            "stage": "NOT_RUN"
+          },
+          {
+            "id": "windows-native",
+            "applicability": "APPLICABLE",
+            "stage": "NOT_RUN"
+          },
+          {
+            "id": "linux-native",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          },
+          {
+            "id": "android",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          },
+          {
+            "id": "macos",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          },
+          {
+            "id": "ios",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          }
+        ]
+      },
+      {
+        "id": "repository_lifecycle",
+        "owner_issue": "https://github.com/EndeavorEverlasting/FileSteward/issues/84",
+        "source_state": "CANDIDATE",
+        "scope": "routing_and_read_only_prototype",
+        "platforms": [
+          {
+            "id": "chatgpt-python",
+            "applicability": "APPLICABLE",
+            "stage": "NOT_RUN"
+          },
+          {
+            "id": "windows-native",
+            "applicability": "APPLICABLE",
+            "stage": "NOT_RUN"
+          },
+          {
+            "id": "linux-native",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          },
+          {
+            "id": "android",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          },
+          {
+            "id": "macos",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          },
+          {
+            "id": "ios",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          }
+        ]
+      },
+      {
+        "id": "duplicate_redundancy",
+        "owner_issue": "https://github.com/EndeavorEverlasting/FileSteward/issues/84",
+        "source_state": "CANDIDATE",
+        "scope": "routing_and_read_only_prototype",
+        "platforms": [
+          {
+            "id": "chatgpt-python",
+            "applicability": "APPLICABLE",
+            "stage": "NOT_RUN"
+          },
+          {
+            "id": "windows-native",
+            "applicability": "APPLICABLE",
+            "stage": "NOT_RUN"
+          },
+          {
+            "id": "linux-native",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          },
+          {
+            "id": "android",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          },
+          {
+            "id": "macos",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          },
+          {
+            "id": "ios",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          }
+        ]
+      },
+      {
+        "id": "storage_tier",
+        "owner_issue": "https://github.com/EndeavorEverlasting/FileSteward/issues/84",
+        "source_state": "CANDIDATE",
+        "scope": "routing_and_read_only_prototype",
+        "platforms": [
+          {
+            "id": "chatgpt-python",
+            "applicability": "APPLICABLE",
+            "stage": "NOT_RUN"
+          },
+          {
+            "id": "windows-native",
+            "applicability": "APPLICABLE",
+            "stage": "NOT_RUN"
+          },
+          {
+            "id": "linux-native",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          },
+          {
+            "id": "android",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          },
+          {
+            "id": "macos",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          },
+          {
+            "id": "ios",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          }
+        ]
+      },
+      {
+        "id": "archive_equivalence",
+        "owner_issue": "https://github.com/EndeavorEverlasting/FileSteward/issues/84",
+        "source_state": "CANDIDATE",
+        "scope": "routing_and_read_only_prototype",
+        "platforms": [
+          {
+            "id": "chatgpt-python",
+            "applicability": "APPLICABLE",
+            "stage": "NOT_RUN"
+          },
+          {
+            "id": "windows-native",
+            "applicability": "APPLICABLE",
+            "stage": "NOT_RUN"
+          },
+          {
+            "id": "linux-native",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          },
+          {
+            "id": "android",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          },
+          {
+            "id": "macos",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          },
+          {
+            "id": "ios",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          }
+        ]
+      },
+      {
+        "id": "personal_value",
+        "owner_issue": "https://github.com/EndeavorEverlasting/FileSteward/issues/84",
+        "source_state": "CANDIDATE",
+        "scope": "routing_and_read_only_prototype",
+        "platforms": [
+          {
+            "id": "chatgpt-python",
+            "applicability": "APPLICABLE",
+            "stage": "NOT_RUN"
+          },
+          {
+            "id": "windows-native",
+            "applicability": "APPLICABLE",
+            "stage": "NOT_RUN"
+          },
+          {
+            "id": "linux-native",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          },
+          {
+            "id": "android",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          },
+          {
+            "id": "macos",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          },
+          {
+            "id": "ios",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          }
+        ]
+      },
+      {
+        "id": "forecast",
+        "owner_issue": "https://github.com/EndeavorEverlasting/FileSteward/issues/84",
+        "source_state": "CANDIDATE",
+        "scope": "routing_and_read_only_prototype",
+        "platforms": [
+          {
+            "id": "chatgpt-python",
+            "applicability": "APPLICABLE",
+            "stage": "NOT_RUN"
+          },
+          {
+            "id": "windows-native",
+            "applicability": "APPLICABLE",
+            "stage": "NOT_RUN"
+          },
+          {
+            "id": "linux-native",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          },
+          {
+            "id": "android",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          },
+          {
+            "id": "macos",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          },
+          {
+            "id": "ios",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          }
+        ]
+      },
+      {
+        "id": "judgment_elimination",
+        "owner_issue": "https://github.com/EndeavorEverlasting/FileSteward/issues/84",
+        "source_state": "CANDIDATE",
+        "scope": "routing_and_read_only_prototype",
+        "platforms": [
+          {
+            "id": "chatgpt-python",
+            "applicability": "APPLICABLE",
+            "stage": "NOT_RUN"
+          },
+          {
+            "id": "windows-native",
+            "applicability": "APPLICABLE",
+            "stage": "NOT_RUN"
+          },
+          {
+            "id": "linux-native",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          },
+          {
+            "id": "android",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          },
+          {
+            "id": "macos",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          },
+          {
+            "id": "ios",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN"
+          }
+        ]
+      }
+    ]
+  }
 }
