@@ -191,6 +191,39 @@ def run_package(package: Mapping, expected_head: str) -> tuple[int, dict]:
     return (0 if good else 1), receipt
 
 
+
+def compare_original_provider(receipt: Mapping, provider: Mapping) -> dict:
+    """Deterministic exact-identity join; cannot authenticate the caller's JSON.
+
+    Callers must read the ORIGINAL connected provider independently and
+    establish that this specific object really came from that provider.
+    A forged local projection is no more authoritative than any local file.
+    """
+    expected = receipt.get("verified_source_blobs")
+    tree = provider.get("tree")
+    known = {}
+    if isinstance(tree, list):
+        for row in tree:
+            if isinstance(row, dict) and row.get("type") == "blob" and row.get("path") not in known:
+                known[row.get("path")] = row.get("sha")
+    eligible = (receipt.get("schema") == RECEIPT_SCHEMA
+                and receipt.get("result") == "SCOPED_SOURCE_TEST_PASS"
+                and receipt.get("exit_code") == 0
+                and type(receipt.get("passed")) is int and receipt["passed"] > 0
+                and receipt.get("failed_or_skipped") is False
+                and isinstance(receipt.get("test_id_sha256"), str)
+                and re.fullmatch(r"[0-9a-f]{64}", receipt["test_id_sha256"]) is not None
+                and provider.get("repository") == REPOSITORY
+                and provider.get("candidate_head") == receipt.get("candidate_head")
+                and provider.get("tree_sha") == receipt.get("tree_sha")
+                and provider.get("truncated") is False
+                and isinstance(expected, dict) and set(expected) == set(SOURCE_PATHS)
+                and all(known.get(path) == sha for path, sha in expected.items()))
+    return {"state": "SCOPED_SOURCE_MATCH" if eligible else "HOLD_SOURCE_OR_TEST",
+            "original_provider_authentication": "EXTERNAL_CONNECTED_TOOL_REQUIRED",
+            "full_suite": "NOT_RUN", "merge_permission": False}
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--package", required=True, type=Path)

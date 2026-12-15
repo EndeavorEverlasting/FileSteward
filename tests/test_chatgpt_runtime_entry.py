@@ -81,3 +81,22 @@ def test_runtime_gate_rejects_unexecuted_or_mismatched_test_events(monkeypatch, 
     assert receipt["result"] == "HOLD_TEST"
     assert receipt["failed_or_skipped"] is True
     assert receipt["provider_authentication"] == "SEPARATE_CONNECTED_PROVIDER_JOIN_REQUIRED"
+
+
+def test_exact_provider_join_must_not_self_authenticate():
+    gate = _module()
+    expected = {p: "b" * 40 for p in gate.SOURCE_PATHS}
+    receipt = {"schema": gate.RECEIPT_SCHEMA, "result": "SCOPED_SOURCE_TEST_PASS",
+               "exit_code": 0, "passed": 5, "failed_or_skipped": False,
+               "test_id_sha256": "c" * 64, "candidate_head": "a" * 40,
+               "tree_sha": "b" * 40, "verified_source_blobs": expected}
+    provider = {"repository": gate.REPOSITORY, "candidate_head": "a" * 40,
+                "tree_sha": "b" * 40, "truncated": False,
+                "tree": [{"path": p, "sha": sha, "type": "blob"} for p, sha in expected.items()]}
+    result = gate.compare_original_provider(receipt, provider)
+    assert result["state"] == "SCOPED_SOURCE_MATCH"
+    assert result["original_provider_authentication"] == "EXTERNAL_CONNECTED_TOOL_REQUIRED"
+    for delta in [{"candidate_head": "0" * 40}, {"tree_sha": "0" * 40},
+                  {"truncated": True}, {"tree": []}]:
+        assert gate.compare_original_provider(receipt, dict(provider, **delta))["state"] == "HOLD_SOURCE_OR_TEST"
+    assert gate.compare_original_provider(dict(receipt, passed=0), provider)["state"] == "HOLD_SOURCE_OR_TEST"
