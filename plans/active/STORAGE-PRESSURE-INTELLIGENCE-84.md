@@ -11,3 +11,12 @@ Parent: all nine selected targets; see issue #84. Candidate Eleventh Gear (MoonW
 
 ## Source coverage and remaining proof
 Existing capacity planner classifies exactly 10% free as LOW (protected test); the conversational mock used inclusive critical. Preserve the tested policy, expose the distinction, do not silently change it. Model catalog is routing, not completed duplicate/archive/tier or recovery proof. Native wrapper is source only until Windows execution. Current runtime may qualify exact scoped Python tests, not full checkout or native observation. Continue under issue #84.
+
+## Executable next gate
+From a clean exact candidate checkout with authenticated gh and Python/pytest:
+```powershell
+$head = (git rev-parse HEAD).Trim()
+python scripts/storage_pressure_gate.py --root . --provider-ref eleventh-gear/storage-pressure-intelligence-84 --expected-head $head
+python scripts/storage_pressure_gate.py --root . --provider-ref eleventh-gear/storage-pressure-intelligence-84 --expected-head $head --full
+```
+If direct Git transport is unavailable, use a separately authenticated provider-tree projection with exact candidate_head and Git blob SHAs for scoped testing only. The provider and test evidence must be joined by the certifier, never by trusting a JSON claim alone. The Windows adapter now obtains a fixed-volume GUID-derived local identity (rejects network/unresolved mappings), then uses the existing no-follow scanner and owner-action planner. The decision model modules support independent-copy review, safe member-equivalence review, relocation policy, canonical regeneration cost, exact preference, same-volume history, Strangler maturity and measured outcomes; actual evidence acquisition for them is separately unproven. The existing #64 steward PR is not merged; do not start a competing scheduler.

@@ -5,6 +5,7 @@ from collections import Counter
 from fractions import Fraction
 from pathlib import Path
 import argparse
+import time
 import json
 import os
 import stat
@@ -84,13 +85,14 @@ def summarize_inventory(root, items):
         relative = path.relative_to(root)
         key = relative.parts[0] if relative.parts else "."
         row = regions.setdefault(key, {"logical_bytes": 0, "files": 0, "gaps": 0,
-                                      "allocation_unknown": 0, "shared_or_special": 0})
+                                      "allocation_unknown": 0, "shared_or_special": 0, "logical_unknown": 0})
         if item.scan_completeness.value != "COMPLETE":
             row["gaps"] += 1
         if item.entry_type.value != "FILE":
             continue
         row["files"] += 1
         row["logical_bytes"] += item.logical_size_bytes or 0
+        row["logical_unknown"] += int(item.logical_size_bytes is None)
         row["allocation_unknown"] += int(item.allocated_size_bytes is None)
         row["shared_or_special"] += int(item.link_count != 1 or item.is_cloud_placeholder
                                        or item.is_reparse_point or item.is_symlink)
@@ -113,7 +115,12 @@ def observe(root, *, limit=10):
             raise ValueError("linked/reparse root refused")
     if not root.is_dir():
         raise ValueError("root must be a directory")
+    from filesteward.pressure_models import windows_volume_identity
+    identity = windows_volume_identity(root)
+    if os.name == "nt" and identity["state"] != "FIXED_VOLUME_OBSERVED":
+        raise ValueError("native fixed-volume identity unavailable: " + identity["state"])
     total, free = read_capacity(root)
+    observed_at = int(time.time())
     capacity = plan_capacity_strategy((), total_bytes=total, free_bytes=free)
     regions = summarize_inventory(root, iter_inventory(str(root)))
     resolver = make_current_resolver(root)
@@ -123,7 +130,11 @@ def observe(root, *, limit=10):
             evidence = resolver(path)
             plan = plan_owner_actions(path, evidence)
             row["ownership"] = dependency_summary(path, evidence, plan)
+    facts = ["capacity_sample"] + (["volume_identity"] if identity["volume_id"] else [])
     return {"root": str(root), "total_bytes": total, "free_bytes": free,
+            "volume_identity": identity, "observed_at_unix": observed_at,
+            "model_routes": [route(model, facts if model == "capacity" else ()) for model in MODELS],
+            "workstation_routes": WORKSTATION,
             "capacity_status": capacity.status, "shortfall_bytes": capacity.shortfall_bytes,
             "regions": regions, "authorization": "UNAPPROVED", "verified_reclaimed_bytes": None}
 

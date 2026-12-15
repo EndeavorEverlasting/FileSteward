@@ -3,7 +3,10 @@ from __future__ import annotations
 
 from fractions import Fraction
 from pathlib import PureWindowsPath
+import ntpath
+import os
 import re
+import hashlib
 from statistics import median
 
 _SHA = re.compile(r"[0-9a-f]{64}")
@@ -14,7 +17,7 @@ def _result(state, **fields):
 
 
 def _trusted(row, refs):
-    return bool(row.get("evidence_ref") and row["evidence_ref"] in refs)
+    return bool(isinstance(row.get("evidence_ref"), str) and row["evidence_ref"] and row["evidence_ref"] in refs)
 
 
 def _integer(value):
@@ -27,7 +30,7 @@ def _digest(value):
 
 def duplicate_review(left, right, *, verified_refs=()):
     """Assess content equivalence and independent allocation separately."""
-    if not all(_trusted(row, verified_refs) and _digest(row.get("sha256"))
+    if left.get("evidence_ref") == right.get("evidence_ref") or not all(_trusted(row, verified_refs) and _digest(row.get("sha256"))
                and _integer(row.get("size")) for row in (left, right)):
         return _result("ABSTAIN_EVIDENCE")
     if (left["sha256"], left["size"]) != (right["sha256"], right["size"]):
@@ -37,9 +40,14 @@ def duplicate_review(left, right, *, verified_refs=()):
         return _result("EQUAL_CONTENT_ALLOCATION_UNKNOWN")
     if ids[0] == ids[1]:
         return _result("SAME_FILE_ID_NOT_REDUNDANT_COPY")
-    if not all(row.get("link_count") == 1 and row.get("special") is False for row in (left, right)):
+    if not all(type(row.get("link_count")) is int and row["link_count"] == 1 and row.get("special") is False for row in (left, right)):
         return _result("EQUAL_CONTENT_ALLOCATION_UNKNOWN")
     return _result("EQUIVALENT_INDEPENDENT_COPY_REVIEW", ownership_required=True)
+
+
+def _reserved(name):
+    checker = getattr(ntpath, "isreserved", None)
+    return checker(name) if checker else PureWindowsPath(name).is_reserved()
 
 
 def _members(manifest):
@@ -49,7 +57,7 @@ def _members(manifest):
         parts = name.split("/")
         if (not name or "\\" in name or PureWindowsPath(name).drive
                 or any(not p or p in {".", ".."} or p.endswith((".", " "))
-                       or ":" in p or PureWindowsPath(p).is_reserved() for p in parts)
+                       or any(ord(c) < 32 or c in '<>:"|?*' for c in p) or _reserved(p) for p in parts)
                 or row.get("kind") != "file" or not _digest(row.get("sha256"))
                 or not _integer(row.get("size"))):
             raise ValueError("unsafe or incomplete member")
@@ -57,12 +65,14 @@ def _members(manifest):
         if key in result:
             raise ValueError("ambiguous member")
         result[key] = (name, row["sha256"], row["size"])
+    if any("/".join(key.split("/")[:i]) in result for key in result for i in range(1, len(key.split("/")))):
+        raise ValueError("file used as parent directory")
     return result
 
 
 def archive_review(archive, extracted, *, verified_refs=()):
     """Compare complete, separately observed manifests; never extract or delete."""
-    if not all(_trusted(row, verified_refs) and row.get("complete") is True
+    if archive.get("evidence_ref") == extracted.get("evidence_ref") or not all(_trusted(row, verified_refs) and row.get("complete") is True
                for row in (archive, extracted)) or archive.get("integrity_ok") is not True:
         return _result("ABSTAIN_EVIDENCE")
     try:
@@ -83,7 +93,9 @@ def tier_review(observation, *, verified_refs=()):
     if not all(_integer(value) for value in values):
         return _result("ABSTAIN_EVIDENCE")
     amount, total, free, target_latency, limit = values
-    if total <= 0 or free > total or not observation.get("distinct_volume"):
+    if (total <= 0 or free > total or not observation.get("source_volume_id")
+            or not observation.get("destination_volume_id")
+            or observation["source_volume_id"] == observation["destination_volume_id"]):
         return _result("ABSTAIN_EVIDENCE")
     if observation.get("owner_relocation_supported") is not True or observation.get("restore_tested") is not True:
         return _result("ABSTAIN_DEPENDENCY_OR_RECOVERY")
@@ -114,7 +126,8 @@ def preference_review(record, *, scope, revision, verified_refs=()):
 def history_forecast(samples, *, verified_refs=()):
     """Same-volume, same-capacity, strictly ordered samples; median interval slope."""
     rows = list(samples)
-    if len(rows) < 3 or not all(_trusted(row, verified_refs) for row in rows):
+    if (len(rows) < 3 or not all(_trusted(row, verified_refs) for row in rows)
+            or len({row["evidence_ref"] for row in rows}) != len(rows)):
         return _result("ABSTAIN_HISTORY")
     if not all(isinstance(row.get("volume_id"), str) and row["volume_id"]
                and all(_integer(row.get(k)) for k in ("total", "free", "timestamp"))
@@ -142,17 +155,21 @@ MATURITY = ("OBSERVED", "CODED", "TESTED", "SHADOW_PARITY", "HOST_CERTIFIED", "C
 def strangler_review(records, *, revision, verified_refs=()):
     """Require ordered independent receipts at one revision; never perform cutover."""
     reached = None
+    used_refs = set()
     for step, row in zip(MATURITY, records):
         if (row.get("stage") != step or row.get("revision") != revision
-                or not _trusted(row, verified_refs) or row.get("accepted") is not True
+                or not _trusted(row, verified_refs) or row["evidence_ref"] in used_refs or row.get("accepted") is not True
                 or (step in {"HOST_CERTIFIED", "CUTOVER_APPROVED"} and row.get("independent") is not True)
-                or (step == "CUTOVER_APPROVED" and row.get("rollback_proven") is not True)):
+                or (step == "CUTOVER_APPROVED" and (row.get("rollback_proven") is not True
+                    or not row.get("approval_ref") or row["approval_ref"] not in verified_refs
+                    or row["approval_ref"] in used_refs or row["approval_ref"] == row["evidence_ref"]))):
             break
         reached = step
+        used_refs.add(row["evidence_ref"])
     return _result("MATURITY_PROJECTION", reached=reached, cutover_executed=False)
 
 
-def operational_metrics(events):
+def operational_metrics(events, *, verified_refs=()):
     """Do not convert missing native measurements into zeros or a success rate."""
     rows = list(events)
     ids = [row["decision_id"] for row in rows]
@@ -160,7 +177,7 @@ def operational_metrics(events):
         raise ValueError("duplicate decision")
     def total(key):
         values = [row.get(key) for row in rows]
-        return sum(values) if rows and all(_integer(v) for v in values) else None
+        return sum(values) if rows and all(_integer(v) for v in values) and all(_trusted(row, verified_refs) for row in rows) else None
     reclaimed = total("verified_reclaimed_bytes")
     interactions = total("operator_interactions")
     executed, receipts = total("executed_actions"), total("verified_receipts")
@@ -175,3 +192,30 @@ def operational_metrics(events):
         incorrect_reclaim=false_reclaim, certified_candidates=candidates,
         unauthorized_actions=total("unauthorized_actions"), executed_actions=executed,
         verified_receipts=receipts, receipt_fraction=None if not executed or receipts is None else receipts / executed)
+
+
+def windows_volume_identity(root, *, kernel=None):
+    """Native volume GUID observation, not drive-letter identity or disk serial."""
+    import ctypes
+    if kernel is None:
+        if os.name != "nt":
+            return _result("WINDOWS_ONLY", volume_id=None)
+        kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+        from ctypes import wintypes
+        kernel.GetVolumePathNameW.argtypes = (wintypes.LPCWSTR, wintypes.LPWSTR, wintypes.DWORD)
+        kernel.GetVolumePathNameW.restype = wintypes.BOOL
+        kernel.GetDriveTypeW.argtypes = (wintypes.LPCWSTR,)
+        kernel.GetDriveTypeW.restype = wintypes.UINT
+        kernel.GetVolumeNameForVolumeMountPointW.argtypes = (wintypes.LPCWSTR, wintypes.LPWSTR, wintypes.DWORD)
+        kernel.GetVolumeNameForVolumeMountPointW.restype = wintypes.BOOL
+    mount, guid = ctypes.create_unicode_buffer(32768), ctypes.create_unicode_buffer(128)
+    if not kernel.GetVolumePathNameW(str(root), mount, len(mount)):
+        return _result("VOLUME_IDENTITY_UNAVAILABLE", volume_id=None)
+    if kernel.GetDriveTypeW(mount.value) != 3:
+        return _result("NON_FIXED_VOLUME_REFUSED", volume_id=None)
+    if not kernel.GetVolumeNameForVolumeMountPointW(mount.value, guid, len(guid)):
+        return _result("VOLUME_IDENTITY_UNAVAILABLE", volume_id=None)
+    value = guid.value.casefold()
+    if not value.startswith("\\\\?\\volume{") or not value.endswith("}\\"):
+        return _result("VOLUME_IDENTITY_UNAVAILABLE", volume_id=None)
+    return _result("FIXED_VOLUME_OBSERVED", volume_id=hashlib.sha256(value.encode()).hexdigest())

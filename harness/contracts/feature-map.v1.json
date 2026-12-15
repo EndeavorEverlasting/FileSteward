@@ -1862,6 +1862,10 @@
             "stage": "UNKNOWN",
             "evidence_ref": null
           }
+        ],
+        "lineage_prs": [
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/2",
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/78"
         ]
       },
       {
@@ -1973,6 +1977,10 @@
             "stage": "UNKNOWN",
             "evidence_ref": null
           }
+        ],
+        "lineage_prs": [
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/2",
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/78"
         ]
       },
       {
@@ -2084,6 +2092,14 @@
             "stage": "UNKNOWN",
             "evidence_ref": null
           }
+        ],
+        "lineage_prs": [
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/34",
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/35",
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/37",
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/39",
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/80",
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/83"
         ]
       },
       {
@@ -2195,6 +2211,14 @@
             "stage": "UNKNOWN",
             "evidence_ref": null
           }
+        ],
+        "lineage_prs": [
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/20",
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/24",
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/30",
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/40",
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/61",
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/79"
         ]
       },
       {
@@ -2306,6 +2330,11 @@
             "stage": "UNKNOWN",
             "evidence_ref": null
           }
+        ],
+        "lineage_prs": [
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/2",
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/78",
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/81"
         ]
       },
       {
@@ -2417,6 +2446,13 @@
             "stage": "UNKNOWN",
             "evidence_ref": null
           }
+        ],
+        "lineage_prs": [
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/9",
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/53",
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/63",
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/66",
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/80"
         ]
       },
       {
@@ -2528,6 +2564,10 @@
             "stage": "UNKNOWN",
             "evidence_ref": null
           }
+        ],
+        "lineage_prs": [
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/55",
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/57"
         ]
       },
       {
@@ -2639,6 +2679,12 @@
             "stage": "UNKNOWN",
             "evidence_ref": null
           }
+        ],
+        "lineage_prs": [
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/74",
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/75",
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/76",
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/77"
         ]
       },
       {
@@ -2750,6 +2796,11 @@
             "stage": "UNKNOWN",
             "evidence_ref": null
           }
+        ],
+        "lineage_prs": [
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/41",
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/46",
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/51"
         ]
       },
       {
@@ -2861,6 +2912,9 @@
             "stage": "UNKNOWN",
             "evidence_ref": null
           }
+        ],
+        "lineage_prs": [
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/54"
         ]
       },
       {
@@ -2972,7 +3026,8 @@
             "stage": "UNKNOWN",
             "evidence_ref": null
           }
-        ]
+        ],
+        "lineage_prs": []
       },
       {
         "id": "quality",
@@ -3083,13 +3138,18 @@
             "stage": "UNKNOWN",
             "evidence_ref": null
           }
+        ],
+        "lineage_prs": [
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/50",
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/69",
+          "https://github.com/EndeavorEverlasting/FileSteward/pull/80"
         ]
       }
     ],
     "proof_rule": "Separate exact-source test lane from merge readback and native installation/live certification. Original provider/host independently authenticates receipts; unknown applicability remains outside known applicable denominator. No platform quorum.",
     "known_gaps": [
-      "Legacy feature-to-issue lineage not yet verified; null rather than guessed.",
-      "No native/live proof or installation asserted by this source manifest."
+      "Legacy feature-to-issue lineage is not assigned where only PR lineage exists; source provenance PR links recorded separately.",
+      "Native/live proof and installation not asserted by this source manifest."
     ]
   }
 }
