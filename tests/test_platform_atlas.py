@@ -22,18 +22,24 @@ def mapping():
 
 
 def test_atlas_unknown_denominator_and_unverified_evidence():
+    ref = "local:sha256:" + "d"*64
+    expected = dict(test_path="tests/test_storage_pressure.py",test_blob="b"*40,test_ids=["a","b","c","d"])
+    scopes = {("model","capacity","python"): expected}
     receipt = dict(kind="model",id="capacity",platform_id="python",candidate_sha=SHA,
-                   evidence_ref="proof",evidence_kind="source_test",executed=4,passed=4,failed=0,
-                   skipped=0,scope="PROTOTYPE_ONLY",test_blob="b"*40)
+                   evidence_ref=ref,evidence_kind="source_test",executed=4,passed=4,failed=0,
+                   skipped=0,scope="PROTOTYPE_ONLY",**expected)
     m = mapping()
     assert project(m,SHA,[receipt])["coverage"]["python"]["prototype_tested"] == 0
-    view = project(m,SHA,[receipt],verified_refs={"proof"})
+    assert project(m,SHA,[receipt],verified_refs={ref})["coverage"]["python"]["prototype_tested"] == 0
+    assert project(m,SHA,[dict(receipt,test_blob="c"*40)],verified_refs={ref},expected_tests=scopes)["coverage"]["python"]["prototype_tested"] == 0
+    assert project(m,SHA,[dict(receipt,test_ids=["a","b","c","z"])],verified_refs={ref},expected_tests=scopes)["coverage"]["python"]["prototype_tested"] == 0
+    view = project(m,SHA,[receipt],verified_refs={ref},expected_tests=scopes)
     assert view["coverage"]["python"]["prototype_tested"] == 1
     assert view["coverage"]["python"]["live_observed"] == 0
     assert view["coverage"]["windows"]["unknown_applicability"] == 11
     assert view["coverage"]["windows"]["live_fraction"] is None
-    assert project(m,"c"*40,[receipt],verified_refs={"proof"})["coverage"]["python"]["prototype_tested"] == 0
-    assert project(m,SHA,[dict(receipt,skipped=1)],verified_refs={"proof"})["coverage"]["python"]["prototype_tested"] == 0
+    assert project(m,"c"*40,[receipt],verified_refs={ref},expected_tests=scopes)["coverage"]["python"]["prototype_tested"] == 0
+    assert project(m,SHA,[dict(receipt,skipped=1)],verified_refs={ref},expected_tests=scopes)["coverage"]["python"]["prototype_tested"] == 0
 
 
 def test_atlas_missing_feature_or_platform_is_refused():

@@ -13,11 +13,13 @@ from filesteward.storage_pressure import MODELS
 
 SHA = re.compile(r"[0-9a-f]{40}")
 APPLICABILITY = {"APPLICABLE", "NOT_APPLICABLE", "UNKNOWN"}
+PUBLIC_REF = re.compile(r"(?:https://github\.com/[^/]+/[^/]+/(?:issues|pull|commit)/[A-Za-z0-9._-]+|local:sha256:[0-9a-f]{64})")
 
 
-def project(mapping, candidate_sha, receipts=(), *, verified_refs=()):
+def project(mapping, candidate_sha, receipts=(), *, verified_refs=(), expected_tests=None):
     if not isinstance(candidate_sha, str) or not SHA.fullmatch(candidate_sha):
         raise ValueError("exact Git candidate SHA required")
+    expected_tests = expected_tests or {}
     atlas = mapping["platform_feature_atlas"]
     platforms = [p["id"] for p in atlas["platforms"]]
     if len(platforms) != len(set(platforms)):
@@ -48,16 +50,22 @@ def project(mapping, candidate_sha, receipts=(), *, verified_refs=()):
     seen = set()
     for receipt in receipts:
         ref = receipt.get("evidence_ref")
-        if not isinstance(ref, str) or ref not in verified_refs or ref in seen:
+        if not isinstance(ref, str) or not PUBLIC_REF.fullmatch(ref) or ref not in verified_refs or ref in seen:
             continue
         seen.add(ref)
-        row = lookup.get((receipt.get("kind"), receipt.get("id"), receipt.get("platform_id")))
+        key = (receipt.get("kind"), receipt.get("id"), receipt.get("platform_id"))
+        row = lookup.get(key)
         if row is None or receipt.get("candidate_sha") != candidate_sha or row["applicability"] != "APPLICABLE":
             continue
         evidence_kind = receipt.get("evidence_kind")
         if evidence_kind == "source_test":
             executed, passed, failed, skipped = (receipt.get(k) for k in ("executed", "passed", "failed", "skipped"))
-            if (all(type(v) is int for v in (executed, passed, failed, skipped))
+            expected = expected_tests.get(key)
+            ids = receipt.get("test_ids")
+            if (expected and isinstance(ids, list) and all(isinstance(i, str) for i in ids)
+                    and len(ids) == len(set(ids)) == executed and set(ids) == set(expected["test_ids"])
+                    and receipt.get("test_path") == expected["test_path"] and receipt.get("test_blob") == expected["test_blob"]
+                    and all(type(v) is int for v in (executed, passed, failed, skipped))
                     and executed == passed > 0 and failed == skipped == 0
                     and receipt.get("scope") == "PROTOTYPE_ONLY"
                     and isinstance(receipt.get("test_blob"), str) and SHA.fullmatch(receipt["test_blob"])):
