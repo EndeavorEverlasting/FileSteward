@@ -398,11 +398,13 @@
         "src/filesteward/storage_pressure.py",
         "scripts/storage_pressure_gate.py",
         "scripts/windows/Invoke-StoragePressure.ps1",
-        "src/filesteward/pressure_models.py"
+        "src/filesteward/pressure_models.py",
+        "src/filesteward/platform_atlas.py"
       ],
       "tests": [
         "tests/test_storage_pressure.py",
-        "tests/test_pressure_models.py"
+        "tests/test_pressure_models.py",
+        "tests/test_platform_atlas.py"
       ],
       "contract_paths": []
     },
@@ -3150,6 +3152,9 @@
     "known_gaps": [
       "Legacy feature-to-issue lineage is not assigned where only PR lineage exists; source provenance PR links recorded separately.",
       "Native/live proof and installation not asserted by this source manifest."
-    ]
+    ],
+    "projector": "src/filesteward/platform_atlas.py",
+    "upstream_contract": "https://github.com/EndeavorEverlasting/MoonWake/blob/main/src/tokencorridor/interface/topology/contracts/platform-feature-atlas.v1.json",
+    "upstream_blob": "9d6b6abfa7d93d53a837bc7da61684fa9ab1305c"
   }
 }

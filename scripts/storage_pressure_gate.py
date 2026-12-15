@@ -10,7 +10,8 @@ from urllib.parse import quote
 
 FOCUSED = ("src/filesteward/storage_pressure.py", "tests/test_storage_pressure.py",
            "src/filesteward/pressure_models.py", "tests/test_pressure_models.py",
-           "scripts/storage_pressure_gate.py")
+           "scripts/storage_pressure_gate.py", "src/filesteward/platform_atlas.py",
+           "tests/test_platform_atlas.py")
 FULL = FOCUSED + ("scripts/windows/Invoke-StoragePressure.ps1",
                  "harness/contracts/feature-map.v1.json")
 
@@ -72,7 +73,7 @@ def main():
             return 2
         tests = []
     else:
-        tests = ["tests/test_storage_pressure.py", "tests/test_pressure_models.py"]
+        tests = ["tests/test_storage_pressure.py", "tests/test_pressure_models.py", "tests/test_platform_atlas.py"]
     cmd = [sys.executable, "-m", "pytest", "-q", *tests]
     env = dict(os.environ, PYTHONPATH=str(root / "src"))
     env.pop("PYTEST_ADDOPTS", None)
