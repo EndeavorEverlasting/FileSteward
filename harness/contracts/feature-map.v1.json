@@ -400,7 +400,9 @@
         "scripts/windows/Invoke-StoragePressure.ps1",
         "src/filesteward/pressure_models.py",
         "src/filesteward/platform_atlas.py",
-        "scripts/chatgpt_runtime_entry.py"
+        "scripts/chatgpt_runtime_entry.py",
+        "scripts/chatgpt_connector_runtime.mjs",
+        "scripts/tests/test_chatgpt_connector_runtime.mjs"
       ],
       "tests": [
         "tests/test_storage_pressure.py",
@@ -3159,6 +3161,7 @@
     "projector": "src/filesteward/platform_atlas.py",
     "upstream_contract": "https://github.com/EndeavorEverlasting/MoonWake/blob/main/src/tokencorridor/interface/topology/contracts/platform-feature-atlas.v1.json",
     "upstream_blob": "9d6b6abfa7d93d53a837bc7da61684fa9ab1305c",
-    "runtime_entrypoint": "scripts/chatgpt_runtime_entry.py"
+    "runtime_entrypoint": "scripts/chatgpt_runtime_entry.py",
+    "connector_runtime_entrypoint": "scripts/chatgpt_connector_runtime.mjs"
   }
 }
