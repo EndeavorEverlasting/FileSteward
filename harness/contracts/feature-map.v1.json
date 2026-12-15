@@ -397,10 +397,12 @@
       "source_paths": [
         "src/filesteward/storage_pressure.py",
         "scripts/storage_pressure_gate.py",
-        "scripts/windows/Invoke-StoragePressure.ps1"
+        "scripts/windows/Invoke-StoragePressure.ps1",
+        "src/filesteward/pressure_models.py"
       ],
       "tests": [
-        "tests/test_storage_pressure.py"
+        "tests/test_storage_pressure.py",
+        "tests/test_pressure_models.py"
       ],
       "contract_paths": []
     },
@@ -554,7 +556,7 @@
       "id": "pressure-intelligence-native",
       "owner": "pressure_intelligence",
       "status": "OPEN",
-      "description": "Routing catalog only for unresolved ownership/regeneration/duplicate/archive/tier/personal value; per-volume history, allocation/reclaim proof, steward consumption, Windows observation and independent review pending. No cleanup authority."
+      "description": "Decision support evaluators and routing are source candidates; authentic native evidence adapters, per-volume history, physical allocation, steward consumption, Windows observation and independent review pending."
     }
   ],
   "platform_feature_atlas": {
@@ -566,37 +568,111 @@
         "id": "capacity",
         "owner_issue": "https://github.com/EndeavorEverlasting/FileSteward/issues/84",
         "source_state": "CANDIDATE",
-        "scope": "routing_and_read_only_prototype",
+        "scope": "decision_support_prototype_not_native_effect",
         "platforms": [
           {
             "id": "chatgpt-python",
+            "harness": "ChatGPT",
+            "runtime": "Python",
             "applicability": "APPLICABLE",
-            "stage": "NOT_RUN"
+            "stage": "NOT_RUN",
+            "evidence_ref": null
+          },
+          {
+            "id": "chatgpt-web",
+            "harness": "ChatGPT",
+            "runtime": "web",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
             "id": "windows-native",
+            "harness": "native",
+            "runtime": "Windows",
             "applicability": "APPLICABLE",
-            "stage": "NOT_RUN"
+            "stage": "NOT_RUN",
+            "evidence_ref": null
+          },
+          {
+            "id": "wsl-linux",
+            "harness": "native",
+            "runtime": "WSL/Linux",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
             "id": "linux-native",
+            "harness": "native",
+            "runtime": "Linux",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
-            "id": "android",
+            "id": "macos-native",
+            "harness": "native",
+            "runtime": "macOS",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
-            "id": "macos",
+            "id": "android-native",
+            "harness": "native",
+            "runtime": "Android",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
-            "id": "ios",
+            "id": "ios-native",
+            "harness": "native",
+            "runtime": "iOS",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "codex",
+            "harness": "Codex",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "cursor",
+            "harness": "Cursor",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "claude-code",
+            "harness": "Claude Code",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "opencode",
+            "harness": "OpenCode",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "agy",
+            "harness": "AGY",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           }
         ]
       },
@@ -604,37 +680,111 @@
         "id": "regenerability",
         "owner_issue": "https://github.com/EndeavorEverlasting/FileSteward/issues/84",
         "source_state": "CANDIDATE",
-        "scope": "routing_and_read_only_prototype",
+        "scope": "decision_support_prototype_not_native_effect",
         "platforms": [
           {
             "id": "chatgpt-python",
+            "harness": "ChatGPT",
+            "runtime": "Python",
             "applicability": "APPLICABLE",
-            "stage": "NOT_RUN"
+            "stage": "NOT_RUN",
+            "evidence_ref": null
+          },
+          {
+            "id": "chatgpt-web",
+            "harness": "ChatGPT",
+            "runtime": "web",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
             "id": "windows-native",
+            "harness": "native",
+            "runtime": "Windows",
             "applicability": "APPLICABLE",
-            "stage": "NOT_RUN"
+            "stage": "NOT_RUN",
+            "evidence_ref": null
+          },
+          {
+            "id": "wsl-linux",
+            "harness": "native",
+            "runtime": "WSL/Linux",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
             "id": "linux-native",
+            "harness": "native",
+            "runtime": "Linux",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
-            "id": "android",
+            "id": "macos-native",
+            "harness": "native",
+            "runtime": "macOS",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
-            "id": "macos",
+            "id": "android-native",
+            "harness": "native",
+            "runtime": "Android",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
-            "id": "ios",
+            "id": "ios-native",
+            "harness": "native",
+            "runtime": "iOS",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "codex",
+            "harness": "Codex",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "cursor",
+            "harness": "Cursor",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "claude-code",
+            "harness": "Claude Code",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "opencode",
+            "harness": "OpenCode",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "agy",
+            "harness": "AGY",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           }
         ]
       },
@@ -642,37 +792,111 @@
         "id": "application_ownership",
         "owner_issue": "https://github.com/EndeavorEverlasting/FileSteward/issues/84",
         "source_state": "CANDIDATE",
-        "scope": "routing_and_read_only_prototype",
+        "scope": "decision_support_prototype_not_native_effect",
         "platforms": [
           {
             "id": "chatgpt-python",
+            "harness": "ChatGPT",
+            "runtime": "Python",
             "applicability": "APPLICABLE",
-            "stage": "NOT_RUN"
+            "stage": "NOT_RUN",
+            "evidence_ref": null
+          },
+          {
+            "id": "chatgpt-web",
+            "harness": "ChatGPT",
+            "runtime": "web",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
             "id": "windows-native",
+            "harness": "native",
+            "runtime": "Windows",
             "applicability": "APPLICABLE",
-            "stage": "NOT_RUN"
+            "stage": "NOT_RUN",
+            "evidence_ref": null
+          },
+          {
+            "id": "wsl-linux",
+            "harness": "native",
+            "runtime": "WSL/Linux",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
             "id": "linux-native",
+            "harness": "native",
+            "runtime": "Linux",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
-            "id": "android",
+            "id": "macos-native",
+            "harness": "native",
+            "runtime": "macOS",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
-            "id": "macos",
+            "id": "android-native",
+            "harness": "native",
+            "runtime": "Android",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
-            "id": "ios",
+            "id": "ios-native",
+            "harness": "native",
+            "runtime": "iOS",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "codex",
+            "harness": "Codex",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "cursor",
+            "harness": "Cursor",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "claude-code",
+            "harness": "Claude Code",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "opencode",
+            "harness": "OpenCode",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "agy",
+            "harness": "AGY",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           }
         ]
       },
@@ -680,37 +904,111 @@
         "id": "repository_lifecycle",
         "owner_issue": "https://github.com/EndeavorEverlasting/FileSteward/issues/84",
         "source_state": "CANDIDATE",
-        "scope": "routing_and_read_only_prototype",
+        "scope": "decision_support_prototype_not_native_effect",
         "platforms": [
           {
             "id": "chatgpt-python",
+            "harness": "ChatGPT",
+            "runtime": "Python",
             "applicability": "APPLICABLE",
-            "stage": "NOT_RUN"
+            "stage": "NOT_RUN",
+            "evidence_ref": null
+          },
+          {
+            "id": "chatgpt-web",
+            "harness": "ChatGPT",
+            "runtime": "web",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
             "id": "windows-native",
+            "harness": "native",
+            "runtime": "Windows",
             "applicability": "APPLICABLE",
-            "stage": "NOT_RUN"
+            "stage": "NOT_RUN",
+            "evidence_ref": null
+          },
+          {
+            "id": "wsl-linux",
+            "harness": "native",
+            "runtime": "WSL/Linux",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
             "id": "linux-native",
+            "harness": "native",
+            "runtime": "Linux",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
-            "id": "android",
+            "id": "macos-native",
+            "harness": "native",
+            "runtime": "macOS",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
-            "id": "macos",
+            "id": "android-native",
+            "harness": "native",
+            "runtime": "Android",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
-            "id": "ios",
+            "id": "ios-native",
+            "harness": "native",
+            "runtime": "iOS",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "codex",
+            "harness": "Codex",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "cursor",
+            "harness": "Cursor",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "claude-code",
+            "harness": "Claude Code",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "opencode",
+            "harness": "OpenCode",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "agy",
+            "harness": "AGY",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           }
         ]
       },
@@ -718,37 +1016,111 @@
         "id": "duplicate_redundancy",
         "owner_issue": "https://github.com/EndeavorEverlasting/FileSteward/issues/84",
         "source_state": "CANDIDATE",
-        "scope": "routing_and_read_only_prototype",
+        "scope": "decision_support_prototype_not_native_effect",
         "platforms": [
           {
             "id": "chatgpt-python",
+            "harness": "ChatGPT",
+            "runtime": "Python",
             "applicability": "APPLICABLE",
-            "stage": "NOT_RUN"
+            "stage": "NOT_RUN",
+            "evidence_ref": null
+          },
+          {
+            "id": "chatgpt-web",
+            "harness": "ChatGPT",
+            "runtime": "web",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
             "id": "windows-native",
+            "harness": "native",
+            "runtime": "Windows",
             "applicability": "APPLICABLE",
-            "stage": "NOT_RUN"
+            "stage": "NOT_RUN",
+            "evidence_ref": null
+          },
+          {
+            "id": "wsl-linux",
+            "harness": "native",
+            "runtime": "WSL/Linux",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
             "id": "linux-native",
+            "harness": "native",
+            "runtime": "Linux",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
-            "id": "android",
+            "id": "macos-native",
+            "harness": "native",
+            "runtime": "macOS",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
-            "id": "macos",
+            "id": "android-native",
+            "harness": "native",
+            "runtime": "Android",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
-            "id": "ios",
+            "id": "ios-native",
+            "harness": "native",
+            "runtime": "iOS",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "codex",
+            "harness": "Codex",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "cursor",
+            "harness": "Cursor",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "claude-code",
+            "harness": "Claude Code",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "opencode",
+            "harness": "OpenCode",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "agy",
+            "harness": "AGY",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           }
         ]
       },
@@ -756,37 +1128,111 @@
         "id": "storage_tier",
         "owner_issue": "https://github.com/EndeavorEverlasting/FileSteward/issues/84",
         "source_state": "CANDIDATE",
-        "scope": "routing_and_read_only_prototype",
+        "scope": "decision_support_prototype_not_native_effect",
         "platforms": [
           {
             "id": "chatgpt-python",
+            "harness": "ChatGPT",
+            "runtime": "Python",
             "applicability": "APPLICABLE",
-            "stage": "NOT_RUN"
+            "stage": "NOT_RUN",
+            "evidence_ref": null
+          },
+          {
+            "id": "chatgpt-web",
+            "harness": "ChatGPT",
+            "runtime": "web",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
             "id": "windows-native",
+            "harness": "native",
+            "runtime": "Windows",
             "applicability": "APPLICABLE",
-            "stage": "NOT_RUN"
+            "stage": "NOT_RUN",
+            "evidence_ref": null
+          },
+          {
+            "id": "wsl-linux",
+            "harness": "native",
+            "runtime": "WSL/Linux",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
             "id": "linux-native",
+            "harness": "native",
+            "runtime": "Linux",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
-            "id": "android",
+            "id": "macos-native",
+            "harness": "native",
+            "runtime": "macOS",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
-            "id": "macos",
+            "id": "android-native",
+            "harness": "native",
+            "runtime": "Android",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
-            "id": "ios",
+            "id": "ios-native",
+            "harness": "native",
+            "runtime": "iOS",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "codex",
+            "harness": "Codex",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "cursor",
+            "harness": "Cursor",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "claude-code",
+            "harness": "Claude Code",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "opencode",
+            "harness": "OpenCode",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "agy",
+            "harness": "AGY",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           }
         ]
       },
@@ -794,37 +1240,111 @@
         "id": "archive_equivalence",
         "owner_issue": "https://github.com/EndeavorEverlasting/FileSteward/issues/84",
         "source_state": "CANDIDATE",
-        "scope": "routing_and_read_only_prototype",
+        "scope": "decision_support_prototype_not_native_effect",
         "platforms": [
           {
             "id": "chatgpt-python",
+            "harness": "ChatGPT",
+            "runtime": "Python",
             "applicability": "APPLICABLE",
-            "stage": "NOT_RUN"
+            "stage": "NOT_RUN",
+            "evidence_ref": null
+          },
+          {
+            "id": "chatgpt-web",
+            "harness": "ChatGPT",
+            "runtime": "web",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
             "id": "windows-native",
+            "harness": "native",
+            "runtime": "Windows",
             "applicability": "APPLICABLE",
-            "stage": "NOT_RUN"
+            "stage": "NOT_RUN",
+            "evidence_ref": null
+          },
+          {
+            "id": "wsl-linux",
+            "harness": "native",
+            "runtime": "WSL/Linux",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
             "id": "linux-native",
+            "harness": "native",
+            "runtime": "Linux",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
-            "id": "android",
+            "id": "macos-native",
+            "harness": "native",
+            "runtime": "macOS",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
-            "id": "macos",
+            "id": "android-native",
+            "harness": "native",
+            "runtime": "Android",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
-            "id": "ios",
+            "id": "ios-native",
+            "harness": "native",
+            "runtime": "iOS",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "codex",
+            "harness": "Codex",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "cursor",
+            "harness": "Cursor",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "claude-code",
+            "harness": "Claude Code",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "opencode",
+            "harness": "OpenCode",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "agy",
+            "harness": "AGY",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           }
         ]
       },
@@ -832,37 +1352,111 @@
         "id": "personal_value",
         "owner_issue": "https://github.com/EndeavorEverlasting/FileSteward/issues/84",
         "source_state": "CANDIDATE",
-        "scope": "routing_and_read_only_prototype",
+        "scope": "decision_support_prototype_not_native_effect",
         "platforms": [
           {
             "id": "chatgpt-python",
+            "harness": "ChatGPT",
+            "runtime": "Python",
             "applicability": "APPLICABLE",
-            "stage": "NOT_RUN"
+            "stage": "NOT_RUN",
+            "evidence_ref": null
+          },
+          {
+            "id": "chatgpt-web",
+            "harness": "ChatGPT",
+            "runtime": "web",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
             "id": "windows-native",
+            "harness": "native",
+            "runtime": "Windows",
             "applicability": "APPLICABLE",
-            "stage": "NOT_RUN"
+            "stage": "NOT_RUN",
+            "evidence_ref": null
+          },
+          {
+            "id": "wsl-linux",
+            "harness": "native",
+            "runtime": "WSL/Linux",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
             "id": "linux-native",
+            "harness": "native",
+            "runtime": "Linux",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
-            "id": "android",
+            "id": "macos-native",
+            "harness": "native",
+            "runtime": "macOS",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
-            "id": "macos",
+            "id": "android-native",
+            "harness": "native",
+            "runtime": "Android",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
-            "id": "ios",
+            "id": "ios-native",
+            "harness": "native",
+            "runtime": "iOS",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "codex",
+            "harness": "Codex",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "cursor",
+            "harness": "Cursor",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "claude-code",
+            "harness": "Claude Code",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "opencode",
+            "harness": "OpenCode",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "agy",
+            "harness": "AGY",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           }
         ]
       },
@@ -870,37 +1464,111 @@
         "id": "forecast",
         "owner_issue": "https://github.com/EndeavorEverlasting/FileSteward/issues/84",
         "source_state": "CANDIDATE",
-        "scope": "routing_and_read_only_prototype",
+        "scope": "decision_support_prototype_not_native_effect",
         "platforms": [
           {
             "id": "chatgpt-python",
+            "harness": "ChatGPT",
+            "runtime": "Python",
             "applicability": "APPLICABLE",
-            "stage": "NOT_RUN"
+            "stage": "NOT_RUN",
+            "evidence_ref": null
+          },
+          {
+            "id": "chatgpt-web",
+            "harness": "ChatGPT",
+            "runtime": "web",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
             "id": "windows-native",
+            "harness": "native",
+            "runtime": "Windows",
             "applicability": "APPLICABLE",
-            "stage": "NOT_RUN"
+            "stage": "NOT_RUN",
+            "evidence_ref": null
+          },
+          {
+            "id": "wsl-linux",
+            "harness": "native",
+            "runtime": "WSL/Linux",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
             "id": "linux-native",
+            "harness": "native",
+            "runtime": "Linux",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
-            "id": "android",
+            "id": "macos-native",
+            "harness": "native",
+            "runtime": "macOS",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
-            "id": "macos",
+            "id": "android-native",
+            "harness": "native",
+            "runtime": "Android",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
-            "id": "ios",
+            "id": "ios-native",
+            "harness": "native",
+            "runtime": "iOS",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "codex",
+            "harness": "Codex",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "cursor",
+            "harness": "Cursor",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "claude-code",
+            "harness": "Claude Code",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "opencode",
+            "harness": "OpenCode",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "agy",
+            "harness": "AGY",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           }
         ]
       },
@@ -908,40 +1576,1520 @@
         "id": "judgment_elimination",
         "owner_issue": "https://github.com/EndeavorEverlasting/FileSteward/issues/84",
         "source_state": "CANDIDATE",
-        "scope": "routing_and_read_only_prototype",
+        "scope": "decision_support_prototype_not_native_effect",
         "platforms": [
           {
             "id": "chatgpt-python",
+            "harness": "ChatGPT",
+            "runtime": "Python",
             "applicability": "APPLICABLE",
-            "stage": "NOT_RUN"
+            "stage": "NOT_RUN",
+            "evidence_ref": null
+          },
+          {
+            "id": "chatgpt-web",
+            "harness": "ChatGPT",
+            "runtime": "web",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
             "id": "windows-native",
+            "harness": "native",
+            "runtime": "Windows",
             "applicability": "APPLICABLE",
-            "stage": "NOT_RUN"
+            "stage": "NOT_RUN",
+            "evidence_ref": null
+          },
+          {
+            "id": "wsl-linux",
+            "harness": "native",
+            "runtime": "WSL/Linux",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
             "id": "linux-native",
+            "harness": "native",
+            "runtime": "Linux",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
-            "id": "android",
+            "id": "macos-native",
+            "harness": "native",
+            "runtime": "macOS",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
-            "id": "macos",
+            "id": "android-native",
+            "harness": "native",
+            "runtime": "Android",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           },
           {
-            "id": "ios",
+            "id": "ios-native",
+            "harness": "native",
+            "runtime": "iOS",
             "applicability": "UNKNOWN",
-            "stage": "UNKNOWN"
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "codex",
+            "harness": "Codex",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "cursor",
+            "harness": "Cursor",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "claude-code",
+            "harness": "Claude Code",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "opencode",
+            "harness": "OpenCode",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "agy",
+            "harness": "AGY",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
           }
         ]
       }
+    ],
+    "platforms": [
+      {
+        "id": "chatgpt-python",
+        "harness": "ChatGPT",
+        "runtime": "Python"
+      },
+      {
+        "id": "chatgpt-web",
+        "harness": "ChatGPT",
+        "runtime": "web"
+      },
+      {
+        "id": "windows-native",
+        "harness": "native",
+        "runtime": "Windows"
+      },
+      {
+        "id": "wsl-linux",
+        "harness": "native",
+        "runtime": "WSL/Linux"
+      },
+      {
+        "id": "linux-native",
+        "harness": "native",
+        "runtime": "Linux"
+      },
+      {
+        "id": "macos-native",
+        "harness": "native",
+        "runtime": "macOS"
+      },
+      {
+        "id": "android-native",
+        "harness": "native",
+        "runtime": "Android"
+      },
+      {
+        "id": "ios-native",
+        "harness": "native",
+        "runtime": "iOS"
+      },
+      {
+        "id": "codex",
+        "harness": "Codex",
+        "runtime": "unknown"
+      },
+      {
+        "id": "cursor",
+        "harness": "Cursor",
+        "runtime": "unknown"
+      },
+      {
+        "id": "claude-code",
+        "harness": "Claude Code",
+        "runtime": "unknown"
+      },
+      {
+        "id": "opencode",
+        "harness": "OpenCode",
+        "runtime": "unknown"
+      },
+      {
+        "id": "agy",
+        "harness": "AGY",
+        "runtime": "unknown"
+      }
+    ],
+    "features": [
+      {
+        "id": "inventory",
+        "owner_issue": null,
+        "source_state": "UNKNOWN",
+        "platforms": [
+          {
+            "id": "chatgpt-python",
+            "harness": "ChatGPT",
+            "runtime": "Python",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "chatgpt-web",
+            "harness": "ChatGPT",
+            "runtime": "web",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "windows-native",
+            "harness": "native",
+            "runtime": "Windows",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "wsl-linux",
+            "harness": "native",
+            "runtime": "WSL/Linux",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "linux-native",
+            "harness": "native",
+            "runtime": "Linux",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "macos-native",
+            "harness": "native",
+            "runtime": "macOS",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "android-native",
+            "harness": "native",
+            "runtime": "Android",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "ios-native",
+            "harness": "native",
+            "runtime": "iOS",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "codex",
+            "harness": "Codex",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "cursor",
+            "harness": "Cursor",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "claude-code",
+            "harness": "Claude Code",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "opencode",
+            "harness": "OpenCode",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "agy",
+            "harness": "AGY",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          }
+        ]
+      },
+      {
+        "id": "classification",
+        "owner_issue": null,
+        "source_state": "UNKNOWN",
+        "platforms": [
+          {
+            "id": "chatgpt-python",
+            "harness": "ChatGPT",
+            "runtime": "Python",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "chatgpt-web",
+            "harness": "ChatGPT",
+            "runtime": "web",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "windows-native",
+            "harness": "native",
+            "runtime": "Windows",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "wsl-linux",
+            "harness": "native",
+            "runtime": "WSL/Linux",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "linux-native",
+            "harness": "native",
+            "runtime": "Linux",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "macos-native",
+            "harness": "native",
+            "runtime": "macOS",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "android-native",
+            "harness": "native",
+            "runtime": "Android",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "ios-native",
+            "harness": "native",
+            "runtime": "iOS",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "codex",
+            "harness": "Codex",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "cursor",
+            "harness": "Cursor",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "claude-code",
+            "harness": "Claude Code",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "opencode",
+            "harness": "OpenCode",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "agy",
+            "harness": "AGY",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          }
+        ]
+      },
+      {
+        "id": "dependencies",
+        "owner_issue": null,
+        "source_state": "UNKNOWN",
+        "platforms": [
+          {
+            "id": "chatgpt-python",
+            "harness": "ChatGPT",
+            "runtime": "Python",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "chatgpt-web",
+            "harness": "ChatGPT",
+            "runtime": "web",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "windows-native",
+            "harness": "native",
+            "runtime": "Windows",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "wsl-linux",
+            "harness": "native",
+            "runtime": "WSL/Linux",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "linux-native",
+            "harness": "native",
+            "runtime": "Linux",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "macos-native",
+            "harness": "native",
+            "runtime": "macOS",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "android-native",
+            "harness": "native",
+            "runtime": "Android",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "ios-native",
+            "harness": "native",
+            "runtime": "iOS",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "codex",
+            "harness": "Codex",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "cursor",
+            "harness": "Cursor",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "claude-code",
+            "harness": "Claude Code",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "opencode",
+            "harness": "OpenCode",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "agy",
+            "harness": "AGY",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          }
+        ]
+      },
+      {
+        "id": "reclaim",
+        "owner_issue": null,
+        "source_state": "UNKNOWN",
+        "platforms": [
+          {
+            "id": "chatgpt-python",
+            "harness": "ChatGPT",
+            "runtime": "Python",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "chatgpt-web",
+            "harness": "ChatGPT",
+            "runtime": "web",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "windows-native",
+            "harness": "native",
+            "runtime": "Windows",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "wsl-linux",
+            "harness": "native",
+            "runtime": "WSL/Linux",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "linux-native",
+            "harness": "native",
+            "runtime": "Linux",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "macos-native",
+            "harness": "native",
+            "runtime": "macOS",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "android-native",
+            "harness": "native",
+            "runtime": "Android",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "ios-native",
+            "harness": "native",
+            "runtime": "iOS",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "codex",
+            "harness": "Codex",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "cursor",
+            "harness": "Cursor",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "claude-code",
+            "harness": "Claude Code",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "opencode",
+            "harness": "OpenCode",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "agy",
+            "harness": "AGY",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          }
+        ]
+      },
+      {
+        "id": "evidence",
+        "owner_issue": null,
+        "source_state": "UNKNOWN",
+        "platforms": [
+          {
+            "id": "chatgpt-python",
+            "harness": "ChatGPT",
+            "runtime": "Python",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "chatgpt-web",
+            "harness": "ChatGPT",
+            "runtime": "web",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "windows-native",
+            "harness": "native",
+            "runtime": "Windows",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "wsl-linux",
+            "harness": "native",
+            "runtime": "WSL/Linux",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "linux-native",
+            "harness": "native",
+            "runtime": "Linux",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "macos-native",
+            "harness": "native",
+            "runtime": "macOS",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "android-native",
+            "harness": "native",
+            "runtime": "Android",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "ios-native",
+            "harness": "native",
+            "runtime": "iOS",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "codex",
+            "harness": "Codex",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "cursor",
+            "harness": "Cursor",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "claude-code",
+            "harness": "Claude Code",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "opencode",
+            "harness": "OpenCode",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "agy",
+            "harness": "AGY",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          }
+        ]
+      },
+      {
+        "id": "atlas",
+        "owner_issue": null,
+        "source_state": "UNKNOWN",
+        "platforms": [
+          {
+            "id": "chatgpt-python",
+            "harness": "ChatGPT",
+            "runtime": "Python",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "chatgpt-web",
+            "harness": "ChatGPT",
+            "runtime": "web",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "windows-native",
+            "harness": "native",
+            "runtime": "Windows",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "wsl-linux",
+            "harness": "native",
+            "runtime": "WSL/Linux",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "linux-native",
+            "harness": "native",
+            "runtime": "Linux",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "macos-native",
+            "harness": "native",
+            "runtime": "macOS",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "android-native",
+            "harness": "native",
+            "runtime": "Android",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "ios-native",
+            "harness": "native",
+            "runtime": "iOS",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "codex",
+            "harness": "Codex",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "cursor",
+            "harness": "Cursor",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "claude-code",
+            "harness": "Claude Code",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "opencode",
+            "harness": "OpenCode",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "agy",
+            "harness": "AGY",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          }
+        ]
+      },
+      {
+        "id": "runtime",
+        "owner_issue": null,
+        "source_state": "UNKNOWN",
+        "platforms": [
+          {
+            "id": "chatgpt-python",
+            "harness": "ChatGPT",
+            "runtime": "Python",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "chatgpt-web",
+            "harness": "ChatGPT",
+            "runtime": "web",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "windows-native",
+            "harness": "native",
+            "runtime": "Windows",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "wsl-linux",
+            "harness": "native",
+            "runtime": "WSL/Linux",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "linux-native",
+            "harness": "native",
+            "runtime": "Linux",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "macos-native",
+            "harness": "native",
+            "runtime": "macOS",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "android-native",
+            "harness": "native",
+            "runtime": "Android",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "ios-native",
+            "harness": "native",
+            "runtime": "iOS",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "codex",
+            "harness": "Codex",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "cursor",
+            "harness": "Cursor",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "claude-code",
+            "harness": "Claude Code",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "opencode",
+            "harness": "OpenCode",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "agy",
+            "harness": "AGY",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          }
+        ]
+      },
+      {
+        "id": "malware",
+        "owner_issue": null,
+        "source_state": "UNKNOWN",
+        "platforms": [
+          {
+            "id": "chatgpt-python",
+            "harness": "ChatGPT",
+            "runtime": "Python",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "chatgpt-web",
+            "harness": "ChatGPT",
+            "runtime": "web",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "windows-native",
+            "harness": "native",
+            "runtime": "Windows",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "wsl-linux",
+            "harness": "native",
+            "runtime": "WSL/Linux",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "linux-native",
+            "harness": "native",
+            "runtime": "Linux",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "macos-native",
+            "harness": "native",
+            "runtime": "macOS",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "android-native",
+            "harness": "native",
+            "runtime": "Android",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "ios-native",
+            "harness": "native",
+            "runtime": "iOS",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "codex",
+            "harness": "Codex",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "cursor",
+            "harness": "Cursor",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "claude-code",
+            "harness": "Claude Code",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "opencode",
+            "harness": "OpenCode",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "agy",
+            "harness": "AGY",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          }
+        ]
+      },
+      {
+        "id": "profiles",
+        "owner_issue": null,
+        "source_state": "UNKNOWN",
+        "platforms": [
+          {
+            "id": "chatgpt-python",
+            "harness": "ChatGPT",
+            "runtime": "Python",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "chatgpt-web",
+            "harness": "ChatGPT",
+            "runtime": "web",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "windows-native",
+            "harness": "native",
+            "runtime": "Windows",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "wsl-linux",
+            "harness": "native",
+            "runtime": "WSL/Linux",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "linux-native",
+            "harness": "native",
+            "runtime": "Linux",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "macos-native",
+            "harness": "native",
+            "runtime": "macOS",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "android-native",
+            "harness": "native",
+            "runtime": "Android",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "ios-native",
+            "harness": "native",
+            "runtime": "iOS",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "codex",
+            "harness": "Codex",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "cursor",
+            "harness": "Cursor",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "claude-code",
+            "harness": "Claude Code",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "opencode",
+            "harness": "OpenCode",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "agy",
+            "harness": "AGY",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          }
+        ]
+      },
+      {
+        "id": "mobile",
+        "owner_issue": null,
+        "source_state": "UNKNOWN",
+        "platforms": [
+          {
+            "id": "chatgpt-python",
+            "harness": "ChatGPT",
+            "runtime": "Python",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "chatgpt-web",
+            "harness": "ChatGPT",
+            "runtime": "web",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "windows-native",
+            "harness": "native",
+            "runtime": "Windows",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "wsl-linux",
+            "harness": "native",
+            "runtime": "WSL/Linux",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "linux-native",
+            "harness": "native",
+            "runtime": "Linux",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "macos-native",
+            "harness": "native",
+            "runtime": "macOS",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "android-native",
+            "harness": "native",
+            "runtime": "Android",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "ios-native",
+            "harness": "native",
+            "runtime": "iOS",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "codex",
+            "harness": "Codex",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "cursor",
+            "harness": "Cursor",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "claude-code",
+            "harness": "Claude Code",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "opencode",
+            "harness": "OpenCode",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "agy",
+            "harness": "AGY",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          }
+        ]
+      },
+      {
+        "id": "pressure_intelligence",
+        "owner_issue": "https://github.com/EndeavorEverlasting/FileSteward/issues/84",
+        "source_state": "CANDIDATE",
+        "platforms": [
+          {
+            "id": "chatgpt-python",
+            "harness": "ChatGPT",
+            "runtime": "Python",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "chatgpt-web",
+            "harness": "ChatGPT",
+            "runtime": "web",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "windows-native",
+            "harness": "native",
+            "runtime": "Windows",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "wsl-linux",
+            "harness": "native",
+            "runtime": "WSL/Linux",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "linux-native",
+            "harness": "native",
+            "runtime": "Linux",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "macos-native",
+            "harness": "native",
+            "runtime": "macOS",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "android-native",
+            "harness": "native",
+            "runtime": "Android",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "ios-native",
+            "harness": "native",
+            "runtime": "iOS",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "codex",
+            "harness": "Codex",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "cursor",
+            "harness": "Cursor",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "claude-code",
+            "harness": "Claude Code",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "opencode",
+            "harness": "OpenCode",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "agy",
+            "harness": "AGY",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          }
+        ]
+      },
+      {
+        "id": "quality",
+        "owner_issue": null,
+        "source_state": "UNKNOWN",
+        "platforms": [
+          {
+            "id": "chatgpt-python",
+            "harness": "ChatGPT",
+            "runtime": "Python",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "chatgpt-web",
+            "harness": "ChatGPT",
+            "runtime": "web",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "windows-native",
+            "harness": "native",
+            "runtime": "Windows",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "wsl-linux",
+            "harness": "native",
+            "runtime": "WSL/Linux",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "linux-native",
+            "harness": "native",
+            "runtime": "Linux",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "macos-native",
+            "harness": "native",
+            "runtime": "macOS",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "android-native",
+            "harness": "native",
+            "runtime": "Android",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "ios-native",
+            "harness": "native",
+            "runtime": "iOS",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "codex",
+            "harness": "Codex",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "cursor",
+            "harness": "Cursor",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "claude-code",
+            "harness": "Claude Code",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "opencode",
+            "harness": "OpenCode",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          },
+          {
+            "id": "agy",
+            "harness": "AGY",
+            "runtime": "unknown",
+            "applicability": "UNKNOWN",
+            "stage": "UNKNOWN",
+            "evidence_ref": null
+          }
+        ]
+      }
+    ],
+    "proof_rule": "Separate exact-source test lane from merge readback and native installation/live certification. Original provider/host independently authenticates receipts; unknown applicability remains outside known applicable denominator. No platform quorum.",
+    "known_gaps": [
+      "Legacy feature-to-issue lineage not yet verified; null rather than guessed.",
+      "No native/live proof or installation asserted by this source manifest."
     ]
   }
 }
