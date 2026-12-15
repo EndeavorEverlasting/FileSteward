@@ -23,3 +23,11 @@ If direct Git transport is unavailable, use a separately authenticated provider-
 
 ## Existing steward seam and atlas
 PR #64 at observed head 45dc27d545613aeaf6660e86ced77960ff86af7e is OPEN / NOT MERGED; its canonical `src/filesteward/steward`, `steward-routing.v1.json`, `steward-worker-protocol.v1.json` and `scripts/windows/steward-hourly.ps1` remain the hourly owner. Once that lane is safely converged, consume pressure model routes as typed evidence jobs in its existing outbox; do not dispatch another timer, run a model by default, or infer personal value. Reconcile #59 before installation. The new atlas projector is read-only; `python -m filesteward.platform_atlas --map harness/contracts/feature-map.v1.json --candidate-sha <exact-sha>` reports coverage/unknown denominators without claiming source merge or platform certification. The original provider/host supplies verified refs separately; static declarations never qualify live proof.
+
+
+## ChatGPT runtime executable gateway (issue #84 closeout repair)
+The source test executor now exists **in both available ChatGPT runtime halves**:
+- Connected GitHub: scripts/chatgpt_connector_runtime.mjs — authentic original ref/commit/tree/file fetch through connected tool callbacks.
+- Python container: scripts/chatgpt_runtime_entry.py — exact blob allowlist, isolated pytest event accounting, machine receipt and deterministic original-provider identity join.
+- Reproducible usage: docs/agent/CHATGPT-RUNTIME-ENTRYPOINT.md. The bridge does not grant arbitrary GitHub writes, access the operator's SSDs, run a complete FileSteward checkout suite, or promote an unsigned/unreviewed PR.
+- Source tests run as one scoped native lane; full checkout, exact-head independent review, original-host live certification, and authorized protected integration remain separately typed gates.
