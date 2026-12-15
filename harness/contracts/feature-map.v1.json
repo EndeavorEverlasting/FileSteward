@@ -399,12 +399,14 @@
         "scripts/storage_pressure_gate.py",
         "scripts/windows/Invoke-StoragePressure.ps1",
         "src/filesteward/pressure_models.py",
-        "src/filesteward/platform_atlas.py"
+        "src/filesteward/platform_atlas.py",
+        "scripts/chatgpt_runtime_entry.py"
       ],
       "tests": [
         "tests/test_storage_pressure.py",
         "tests/test_pressure_models.py",
-        "tests/test_platform_atlas.py"
+        "tests/test_platform_atlas.py",
+        "tests/test_chatgpt_runtime_entry.py"
       ],
       "contract_paths": []
     },
@@ -3151,10 +3153,12 @@
     "proof_rule": "Separate exact-source test lane from merge readback and native installation/live certification. Original provider/host independently authenticates receipts; unknown applicability remains outside known applicable denominator. No platform quorum.",
     "known_gaps": [
       "Legacy feature-to-issue lineage is not assigned where only PR lineage exists; source provenance PR links recorded separately.",
-      "Native/live proof and installation not asserted by this source manifest."
+      "Native/live proof and installation not asserted by this source manifest.",
+      "Connector-to-Python byte handoff is tool-mediated: Python proves Git blobs and tests, while original GitHub connector independently corroborates current ref/tree."
     ],
     "projector": "src/filesteward/platform_atlas.py",
     "upstream_contract": "https://github.com/EndeavorEverlasting/MoonWake/blob/main/src/tokencorridor/interface/topology/contracts/platform-feature-atlas.v1.json",
-    "upstream_blob": "9d6b6abfa7d93d53a837bc7da61684fa9ab1305c"
+    "upstream_blob": "9d6b6abfa7d93d53a837bc7da61684fa9ab1305c",
+    "runtime_entrypoint": "scripts/chatgpt_runtime_entry.py"
   }
 }
