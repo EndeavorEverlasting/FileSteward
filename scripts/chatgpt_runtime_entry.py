@@ -25,7 +25,6 @@ SCHEMA = "filesteward.chatgpt-runtime-source-package/v1"
 RECEIPT_SCHEMA = "filesteward.chatgpt-source-test-receipt/v1"
 REPOSITORY = "EndeavorEverlasting/FileSteward"
 SHA = re.compile(r"[0-9a-f]{40}\Z")
-SUMMARY = re.compile(r"(?<!\w)(\d+) passed(?:,|\s|$)")
 SUITE = (
     "tests/test_storage_pressure.py",
     "tests/test_pressure_models.py",
@@ -43,6 +42,31 @@ SOURCE_PATHS = (
 )
 MAX_FILES = 32
 MAX_TOTAL_BYTES = 5_000_000
+
+# The test accounting is obtained from pytest's event stream, not prose stdout.
+# This instrumentation is runtime-owned and does not alter source test bodies.
+_PYTEST_RECORDER = r'''
+import json
+import os
+from pathlib import Path
+
+_collected = []
+
+
+def pytest_collection_finish(session):
+    global _collected
+    _collected = [item.nodeid for item in session.items]
+
+
+def pytest_sessionfinish(session, exitstatus):
+    reporter = session.config.pluginmanager.get_plugin("terminalreporter")
+    stats = reporter.stats if reporter is not None else {}
+    statuses = {key: sorted(report.nodeid for report in stats.get(key, []) if hasattr(report, "nodeid"))
+                for key in ("passed", "failed", "error", "skipped", "xfailed", "xpassed")}
+    Path(os.environ["FILESTEWARD_GATE_REPORT"]).write_text(
+        json.dumps({"exitstatus": exitstatus, "collected": _collected, "statuses": statuses}),
+        encoding="utf-8")
+'''
 
 
 class AdmissionError(ValueError):
@@ -120,15 +144,27 @@ def run_package(package: Mapping, expected_head: str) -> tuple[int, dict]:
         # No external test injection or entry-point plugin surprise.
         env.pop("PYTEST_ADDOPTS", None)
         env.pop("PYTEST_PLUGINS", None)
-        args = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", *SUITE]
-        done = subprocess.run(args, cwd=root, env=env, capture_output=True, text=True, timeout=120, check=False)
+        (root / "gate_recorder.py").write_text(_PYTEST_RECORDER, encoding="utf-8")
+        report_path = root / "test-events.json"
+        env["FILESTEWARD_GATE_REPORT"] = str(report_path)
+        env["PYTHONPATH"] = os.pathsep.join((str(root), str(root / "src")))
+        env["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] = "1"
+        args = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
+                "-p", "gate_recorder", *SUITE]
+        done = subprocess.run(args, cwd=root, env=env, capture_output=True, text=True,
+                              timeout=120, check=False)
+        raw_report = report_path.read_text(encoding="utf-8") if report_path.is_file() else ""
     out = (done.stdout or "") + "\n" + (done.stderr or "")
-    match = SUMMARY.search(out)
-    passed = int(match.group(1)) if match else 0
-    skipped = re.search(r"\b(\d+) skipped\b", out)
-    xfailed = re.search(r"\b(\d+) xfailed\b", out)
-    xpassed = re.search(r"\b(\d+) xpassed\b", out)
-    good = (done.returncode == 0 and passed > 0 and not skipped and not xfailed and not xpassed)
+    events = json.loads(raw_report) if raw_report else {}
+    statuses = events.get("statuses", {})
+    collected = events.get("collected", [])
+    passed_ids = statuses.get("passed", [])
+    passed = len(passed_ids)
+    good = (done.returncode == 0 and events.get("exitstatus") == 0
+            and isinstance(collected, list) and len(collected) > 0
+            and len(collected) == len(set(collected)) == passed
+            and set(collected) == set(passed_ids)
+            and all(not statuses.get(kind) for kind in ("failed", "error", "skipped", "xfailed", "xpassed")))
     receipt = {
         "schema": RECEIPT_SCHEMA,
         "repository": REPOSITORY,
@@ -139,6 +175,7 @@ def run_package(package: Mapping, expected_head: str) -> tuple[int, dict]:
         "verified_source_blobs": {p: blob_sha(data) for p, data in files.items()},
         "executed": True,
         "passed": passed,
+        "test_id_sha256": hashlib.sha256(json.dumps(sorted(collected)).encode()).hexdigest(),
         "failed_or_skipped": not good,
         "exit_code": done.returncode,
         "python_version": platform.python_version(),
