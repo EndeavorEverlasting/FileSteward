@@ -208,6 +208,9 @@ def compare_original_provider(receipt: Mapping, provider: Mapping) -> dict:
                 known[row.get("path")] = row.get("sha")
     eligible = (receipt.get("schema") == RECEIPT_SCHEMA
                 and receipt.get("result") == "SCOPED_SOURCE_TEST_PASS"
+                and receipt.get("test_scope") == "FOCUSED_EXACT_BLOBS"
+                and tuple(receipt.get("test_paths", ())) == SUITE
+                and receipt.get("executed") is True
                 and receipt.get("exit_code") == 0
                 and type(receipt.get("passed")) is int and receipt["passed"] > 0
                 and receipt.get("failed_or_skipped") is False
@@ -231,6 +234,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--receipt", type=Path)
     args = parser.parse_args(argv)
     try:
+        if args.package.stat().st_size > 6_000_000:
+            raise AdmissionError("SOURCE_PACKAGE_TOO_LARGE")
         package = json.loads(args.package.read_text(encoding="utf-8"))
         result, receipt = run_package(package, args.expected_head)
     except (AdmissionError, OSError, json.JSONDecodeError, subprocess.TimeoutExpired) as exc:

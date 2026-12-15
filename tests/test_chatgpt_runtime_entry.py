@@ -87,6 +87,8 @@ def test_exact_provider_join_must_not_self_authenticate():
     gate = _module()
     expected = {p: "b" * 40 for p in gate.SOURCE_PATHS}
     receipt = {"schema": gate.RECEIPT_SCHEMA, "result": "SCOPED_SOURCE_TEST_PASS",
+               "test_scope": "FOCUSED_EXACT_BLOBS", "test_paths": list(gate.SUITE),
+               "executed": True,
                "exit_code": 0, "passed": 5, "failed_or_skipped": False,
                "test_id_sha256": "c" * 64, "candidate_head": "a" * 40,
                "tree_sha": "b" * 40, "verified_source_blobs": expected}
@@ -100,3 +102,5 @@ def test_exact_provider_join_must_not_self_authenticate():
                   {"truncated": True}, {"tree": []}]:
         assert gate.compare_original_provider(receipt, dict(provider, **delta))["state"] == "HOLD_SOURCE_OR_TEST"
     assert gate.compare_original_provider(dict(receipt, passed=0), provider)["state"] == "HOLD_SOURCE_OR_TEST"
+    assert gate.compare_original_provider(dict(receipt, executed=False), provider)["state"] == "HOLD_SOURCE_OR_TEST"
+    assert gate.compare_original_provider(dict(receipt, test_paths=[]), provider)["state"] == "HOLD_SOURCE_OR_TEST"

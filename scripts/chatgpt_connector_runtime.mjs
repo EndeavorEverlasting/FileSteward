@@ -40,7 +40,7 @@ export async function captureProvider(tools, {branch, expectedHead}) {
   const ref = await get('git/refs/heads/' + branch, 'REF');
   if (ref.object?.sha !== expectedHead) throw new ProviderHold('HEAD_DRIFT');
   const commit = await get('git/commits/' + expectedHead, 'COMMIT');
-  if (!SHA.test(commit.tree?.sha)) throw new ProviderHold('NO_COMMIT_TREE');
+  if (commit.sha !== expectedHead || !SHA.test(commit.tree?.sha)) throw new ProviderHold('COMMIT_IDENTITY_OR_TREE_MISMATCH');
   const fullTree = await get('git/trees/' + commit.tree.sha + '?recursive=1', 'TREE');
   if (fullTree.sha !== commit.tree.sha || fullTree.truncated !== false || !Array.isArray(fullTree.tree))
     throw new ProviderHold('INVALID_OR_TRUNCATED_TREE');

@@ -8,7 +8,7 @@ function connector({refHead = HEAD, truncated = false, badFile = false} = {}) {
   const fetch = async ({url}) => {
     let payload;
     if (url.includes('/git/refs/')) payload = {object: {sha: refHead}};
-    else if (url.includes('/git/commits/')) payload = {tree: {sha: TREE}};
+    else if (url.includes('/git/commits/')) payload = {sha: HEAD, tree: {sha: TREE}};
     else if (url.includes('/git/trees/')) payload = {sha: TREE, truncated, tree: rows};
     else throw new Error('unexpected endpoint');
     return {result: {content: JSON.stringify(payload)}};
