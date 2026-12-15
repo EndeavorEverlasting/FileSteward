@@ -58,3 +58,26 @@ def test_scope_does_not_include_private_or_native_host_paths():
     assert "scripts/windows/Invoke-StoragePressure.ps1" not in gate.SOURCE_PATHS
     assert not gate._safe_path("../secret")
     assert not gate._safe_path("C:\\users\\secret")
+
+
+@pytest.mark.parametrize("statuses", [
+    {"passed": ["a"], "skipped": ["b"]},
+    {"passed": ["a"], "failed": ["b"]},
+    {"passed": ["a"]},
+])
+def test_runtime_gate_rejects_unexecuted_or_mismatched_test_events(monkeypatch, statuses):
+    import json
+    from types import SimpleNamespace
+    gate = _module()
+
+    def fake_run(command, *, cwd, env, capture_output, text, timeout, check):
+        events = {"exitstatus": 0, "collected": ["a", "b"], "statuses": statuses}
+        Path(env["FILESTEWARD_GATE_REPORT"]).write_text(json.dumps(events), encoding="utf-8")
+        return SimpleNamespace(returncode=0, stdout="999 passed in 0.01s", stderr="")
+
+    monkeypatch.setattr(gate.subprocess, "run", fake_run)
+    status, receipt = gate.run_package(package(), "a" * 40)
+    assert status == 1
+    assert receipt["result"] == "HOLD_TEST"
+    assert receipt["failed_or_skipped"] is True
+    assert receipt["provider_authentication"] == "SEPARATE_CONNECTED_PROVIDER_JOIN_REQUIRED"
